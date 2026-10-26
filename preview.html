@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>phx-donate preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&display=swap" rel="stylesheet" />
+  <style>
+    body { margin: 0; font-family: Georgia, serif; background: #efefef; }
+    header { background: #fff; }
+    header section { height: 120px; display: flex; align-items: center; padding: 0 5vw; }
+    section { min-height: 70vh; padding: 5vw; box-sizing: border-box; }
+    .hero { min-height: 85vh; background: linear-gradient(135deg, #6b7f95, #a48a6a); color: #fff; }
+    /* Stands in for a Wix grid section that clipped the old tab. */
+    .clip { overflow: hidden; position: relative; z-index: 60; background: #fff; transform: translateZ(0); }
+  </style>
+</head>
+<body>
+  <!-- Wix headers contain their own sections; the element must skip them. -->
+  <header><section>PHOENIX 6:10</section></header>
+  <main>
+    <section class="hero">
+      <h1>A place to rebuild, restore, and rise.</h1>
+      <!-- In Wix this is the Custom Element placed on the page. -->
+      <phx-donate></phx-donate>
+    </section>
+    <section class="clip"><h2>Grid section with overflow:hidden, transform and z-index 60</h2></section>
+    <section><h2>More content</h2></section>
+  </main>
+  <script src="phx-donate.js"></script>
+</body>
+</html>
