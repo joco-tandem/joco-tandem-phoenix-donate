@@ -13,7 +13,7 @@
 // Attributes (all optional):
 //   href   donation URL (defaults to the Bloomerang hosted donation form)
 //   label  button text (defaults to "Donate")
-//   after  CSS selector of the section to wait for (defaults to the first page section)
+//   after  CSS selector of the section to wait for (defaults to the hero, see hero())
 (() => {
   const TAG = "phx-donate";
   if (customElements.get(TAG)) return;
@@ -117,8 +117,11 @@
     hero() {
       const sel = this.getAttribute("after");
       if (sel) return document.querySelector(sel);
-      // First section of the page content, skipping the site header's sections.
-      return [...document.querySelectorAll("section")].find((s) => !s.closest("header, footer"));
+      // First section that belongs to the page itself. Skips the header/footer
+      // and site-wide shared sections (Wix ids contain "_r_"), such as the green
+      // "new name" banner that sits above the hero on every page.
+      const sections = [...document.querySelectorAll("section")].filter((s) => !s.closest("header, footer"));
+      return sections.find((s) => !s.id.includes("_r_")) || sections[0];
     }
 
     update() {
