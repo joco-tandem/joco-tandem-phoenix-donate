@@ -1,5 +1,16 @@
 # phoenix-donate
 
+Wix Studio custom elements for phoenix610.org (Phoenix 6:10), all served from this repo by jsDelivr:
+
+| File | Tag | What it is | Status |
+|---|---|---|---|
+| `phx-donate.js` | `phx-donate` | floating Donate tab | live, `v1.0.0` |
+| `phx-christmas.js` | `phx-christmas` | the "Christmas Donation Take Over" page | built, waiting on the two photos |
+
+Each Studio element pins its own tag, so releasing a new tag for one file never changes the others on the live site until that element's URL is updated.
+
+## phx-donate
+
 `<phx-donate>`: the floating orange "Donate" tab for phoenix610.org (House Of Refuge, Wix Studio). It links to the Bloomerang hosted donation form.
 
 ## Use in Wix Studio
@@ -30,7 +41,24 @@ Pin a tag (for example `v1.0.0`) so a change only goes live when the URL in Stud
 
 To change the donation link for every page, change `DEFAULT_HREF` in `phx-donate.js` and release a new tag.
 
+## phx-christmas
+
+The "Christmas Donation Take Over" page, built from the Claude design artifact "Phoenix 6:10 Christmas Give Page Wireframe" (version `1796241727-b80b`, the default "Button" give option). The whole page is this one element, rendered in place like `dt-expert-talks`, header and footer included: announcement bar, header (site logo, the live site's menu with dropdowns, Get Help, the festive candy-cane "Give Help"), the page sections, and the "Formerly House of Refuge Sunnyslope" footer strip. **Hide the Wix site header and footer on this page in Studio.** Below 1200px the menu moves behind a menu button; under 768px the header follows the mobile board (stacked logo, small buttons).
+
+- **Server URL:** `https://cdn.jsdelivr.net/gh/joco-tandem/joco-tandem-phoenix-donate@<tag>/phx-christmas.js`, **Tag name:** `phx-christmas`
+- In Studio, put it in a full-width section on the page with height fitting its content. Delete the page's other sections.
+- The menu is a copy of the live Wix menu (`NAV` in the file): if a page is added to or renamed in the site menu, update `NAV` too.
+- Sections: hero (Welcome Home, impact stats, give card `#give`), story (Jewel, Pedro), same calling, more ways to give, questions, closing CTA. "#give" links scroll to the give card from inside the element.
+- Mobile (767px and under) follows the mobile board: shorter copy (`.sm` spans next to the `.lg` ones), stats as a 2x2 grid, give card under the hero, "More ways" as rows, and no "Same calling" or questions.
+- Attributes: `href` (the Give Help button; `wix/christmas.page.js` sets it from `SiteSettings.donateUrl`), `hero-image`, `story-image` (photo URLs; defaults are `DEFAULT_HERO_IMAGE` / `DEFAULT_STORY_IMAGE` in the file). Photos go to Wix Media; use the `static.wixstatic.com/media/...` URL.
+
+## Shared
+
+- Brand fonts (Fjalla One, Primed, Inclusive Sans) load from the site's own Wix uploads as `PHX …` families; colours are the brand palette (`#8FBFE0`, `#09509A`, `#4D4D4D`, `#E58F65`, `#F9F9F9`, `#CAE789`).
+- Every Give button defaults to the Bloomerang hosted form (WidgetId 4547584), the same link the live /give page uses.
+
 ## Develop
 
-- Open `preview.html` to view it.
+- `node shoot-page.cjs christmas-preview.html 375,1366` saves screenshots to `shots/`; widths under 768 use iPhone emulation, since Wix picks mobile layouts from the user agent.
+- Open `preview.html` to view the Donate tab.
 - `node shoot.cjs 375,768,1366,1920` saves screenshots to `shots/` (at the top of the page and past the hero) and prints whether the tab is visible, over the hero, and on top.
