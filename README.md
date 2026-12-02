@@ -5,7 +5,7 @@ Wix Studio custom elements for phoenix610.org (Phoenix 6:10), all served from th
 | File | Tag | What it is | Status |
 |---|---|---|---|
 | `phx-donate.js` | `phx-donate` | floating Donate tab | live, `v1.0.0` |
-| `phx-christmas.js` | `phx-christmas` | the "Christmas Donation Take Over" page | built, waiting on the two photos |
+| `phx-christmas.js` | `phx-christmas` | the "Christmas Donation Take Over" page | built, not yet released |
 
 Each Studio element pins its own tag, so releasing a new tag for one file never changes the others on the live site until that element's URL is updated.
 
@@ -50,7 +50,7 @@ The "Christmas Donation Take Over" page, built from the Claude design artifact "
 - The menu is a copy of the live Wix menu (`NAV` in the file): if a page is added to or renamed in the site menu, update `NAV` too.
 - Sections: hero (Welcome Home, impact stats, give card `#give`), story (Jewel, Pedro), same calling, more ways to give, questions, closing CTA. "#give" links scroll to the give card from inside the element.
 - Mobile (767px and under) follows the mobile board: shorter copy (`.sm` spans next to the `.lg` ones), stats as a 2x2 grid, give card under the hero, "More ways" as rows, and no "Same calling" or questions.
-- Attributes: `href` (the Give Help button; `wix/christmas.page.js` sets it from `SiteSettings.donateUrl`), `hero-image`, `story-image` (photo URLs; defaults are `DEFAULT_HERO_IMAGE` / `DEFAULT_STORY_IMAGE` in the file). Photos go to Wix Media; use the `static.wixstatic.com/media/...` URL.
+- Attributes: `href` (the Give Help button; `wix/christmas.page.js` sets it from `SiteSettings.donateUrl`), `hero-image`, `story-image` (photo URLs; the defaults, `DEFAULT_HERO_IMAGE` / `DEFAULT_STORY_IMAGE`, are the two photos in the site's Wix Media). The source files are in `img/`; the hero's blur is baked into the file.
 
 ## Shared
 

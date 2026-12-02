@@ -25,9 +25,12 @@
   const DEFAULT_HREF =
     "https://crm.bloomerang.co/HostedDonation?ApiKey=pub_756bbdb3-8ccd-11ef-9e7a-0abe7fff0dfd&WidgetId=4547584";
 
-  // TODO: the design's two photos, once they're uploaded to Wix Media.
-  const DEFAULT_HERO_IMAGE = "";
-  const DEFAULT_STORY_IMAGE = "";
+  // The two photos, in the site's Wix Media (uploaded 2026-12-03; sources in img/).
+  // The hero's blur is baked into the file, as the design wants it on the live page.
+  const DEFAULT_HERO_IMAGE =
+    "https://static.wixstatic.com/media/c7df91_ca8aed5d8fba49de88f0de9c88b75d9c~mv2.jpg/v1/fill/w_1920,h_1280,al_c,q_80,enc_auto/phx-christmas-hero.jpg";
+  const DEFAULT_STORY_IMAGE =
+    "https://static.wixstatic.com/media/c7df91_3c21bb3c922a4d60a97c2cff1b3763e6~mv2.jpg/v1/fill/w_564,h_354,al_c,q_85,enc_auto/phx-christmas-jewel.jpg";
 
   // Brand fonts from the site's own Wix uploads (CORS-open). Declared on the
   // document because @font-face doesn't work inside a shadow root; own family
