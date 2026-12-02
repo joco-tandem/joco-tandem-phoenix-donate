@@ -47,7 +47,7 @@ The "Christmas Donation Take Over" page, built from the Claude design artifact "
 
 - **Server URL:** `https://cdn.jsdelivr.net/gh/joco-tandem/joco-tandem-phoenix-donate@<tag>/phx-christmas.js`, **Tag name:** `phx-christmas`
 - In Studio, put it in a full-width section on the page with height fitting its content. Delete the page's other sections.
-- The menu is a copy of the live Wix menu (`NAV` in the file): if a page is added to or renamed in the site menu, update `NAV` too.
+- The menu is a copy of the live Wix header menu (`MENU` in the file, copied 2026-12-03), including its full-width dropdowns: photo, script title and link groups, in the live header's fonts (Montserrat, Madefor Display). If a page is added to or renamed in the site menu, update `MENU` too.
 - Sections: hero (Welcome Home, impact stats, give card `#give`), story (Jewel, Pedro), same calling, more ways to give, questions, closing CTA. "#give" links scroll to the give card from inside the element.
 - Mobile (767px and under) follows the mobile board: shorter copy (`.sm` spans next to the `.lg` ones), stats as a 2x2 grid, give card under the hero, "More ways" as rows, and no "Same calling" or questions.
 - Attributes: `href` (the Give Help button; `wix/christmas.page.js` sets it from `SiteSettings.donateUrl`), `hero-image`, `story-image` (photo URLs; the defaults, `DEFAULT_HERO_IMAGE` / `DEFAULT_STORY_IMAGE`, are the two photos in the site's Wix Media). The source files are in `img/`; the hero's blur is baked into the file.
