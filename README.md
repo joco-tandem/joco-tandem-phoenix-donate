@@ -6,6 +6,7 @@ Wix Studio custom elements for phoenix610.org (Phoenix 6:10), all served from th
 |---|---|---|---|
 | `phx-donate.js` | `phx-donate` | floating Donate tab | live, `v1.0.0` |
 | `phx-christmas.js` | `phx-christmas` | the "Christmas Donation Take Over" page | built, not yet released |
+| `phx-header.js` | `phx-header` | the site-wide header, Christmas or standard "Give Help" from the CMS | built, not yet released |
 
 Each Studio element pins its own tag, so releasing a new tag for one file never changes the others on the live site until that element's URL is updated.
 
@@ -41,16 +42,33 @@ Pin a tag (for example `v1.0.0`) so a change only goes live when the URL in Stud
 
 To change the donation link for every page, change `DEFAULT_HREF` in `phx-donate.js` and release a new tag.
 
+## phx-header
+
+The site-wide header: the blue "Same mission. New name." strip from the design (with "Learn more" to the name-change post), then the logo, the live site's menu with its full-width dropdowns (photo, script title, link groups, in the live header's fonts, Montserrat and Madefor Display), "Get Help", and "Give Help". Below 1200px the menu moves behind a menu button; under 768px it follows the design's mobile header (stacked logo, small buttons kept outside the menu).
+
+- **Server URL:** `https://cdn.jsdelivr.net/gh/joco-tandem/joco-tandem-phoenix-donate@<tag>/phx-header.js`, **Tag name:** `phx-header`
+- In Studio, empty the site header (hide its old contents first, delete them once the new one is checked) and put the element inside it, stretched to the full width. Give it the ID `phxHeader`. Heights: desktop 134px, tablet 118px, mobile 100px (the strip is 38/38/40px of that). Dropdowns and the phone menu open below it, over the page.
+- The strip replaces the site's green "new name" banner section: hide that banner site-wide, or add the attribute `no-announcement` to drop the strip (heights then 96/80/60px).
+- Add `wix/masterPage.js` as the site's global page code (masterPage.js). It reads the CMS and sets the element's attributes.
+- **CMS control** (Site Settings collection, its one item):
+  - `christmasHeader` (Christmas header on): on = red candy-cane "Give Help" with tree, star and pulse, linking to the Christmas page's give card (`#give`); off = plain navy "Give Help" to `/give`.
+  - `christmasPageUrl` (Christmas page URL): the Christmas page. Christmas mode needs it.
+  - `christmasUntil` (Christmas header until, last day): optional. After that day (Phoenix time) the header shows standard by itself, even with the switch still on.
+- Until the CMS answers, "Give Help" keeps its space but stays hidden, so it never changes style in front of a visitor; later pages show the last answer straight away (cached in the browser).
+- With Velo listening (`spa` attribute), menu links to the site's own pages open the Wix way, without a full page reload. Links to other sites open in a new tab.
+- The menu is a copy of the live Wix header menu (`MENU` in the file, copied 2026-12-03). If a page is added to or renamed in the menu, update `MENU` and release a new tag.
+- `header-preview.html` shows it with buttons that do what the CMS switch does.
+
 ## phx-christmas
 
-The "Christmas Donation Take Over" page, built from the Claude design artifact "Phoenix 6:10 Christmas Give Page Wireframe" (version `1796241727-b80b`, the default "Button" give option). The whole page is this one element, rendered in place like `dt-expert-talks`, header and footer included: announcement bar, header (site logo, the live site's menu with dropdowns, Get Help, the festive candy-cane "Give Help"), the page sections, and the "Formerly House of Refuge Sunnyslope" footer strip. **Hide the Wix site header and footer on this page in Studio.** Below 1200px the menu moves behind a menu button; under 768px the header follows the mobile board (stacked logo, small buttons).
+The "Christmas Donation Take Over" page, built from the Claude design artifact "Phoenix 6:10 Christmas Give Page Wireframe" (version `1796241727-b80b`, the default "Button" give option). The element is the whole page below the site header, rendered in place like `dt-expert-talks`: the page sections and the "Formerly House of Refuge Sunnyslope" footer strip. The header is the site-wide `phx-header`. **Hide the Wix site footer on this page in Studio** (keep the site header).
 
 - **Server URL:** `https://cdn.jsdelivr.net/gh/joco-tandem/joco-tandem-phoenix-donate@<tag>/phx-christmas.js`, **Tag name:** `phx-christmas`
 - In Studio, put it in a full-width section on the page with height fitting its content. Delete the page's other sections.
-- The menu is a copy of the live Wix header menu (`MENU` in the file, copied 2026-12-03), including its full-width dropdowns: photo, script title and link groups, in the live header's fonts (Montserrat, Madefor Display). If a page is added to or renamed in the site menu, update `MENU` too.
-- Sections: hero (Welcome Home, impact stats, give card `#give`), story (Jewel, Pedro), same calling, more ways to give, questions, closing CTA. "#give" links scroll to the give card from inside the element.
+- Sections: hero (Welcome Home, impact stats, give card `#give`), story (Jewel, Pedro), same calling, more ways to give, questions, closing CTA. "#give" links, and arriving at the page with `#give` (what the Christmas "Give Help" in the header does), scroll to the give card, below the site header if Wix keeps it pinned.
 - Mobile (767px and under) follows the mobile board: shorter copy (`.sm` spans next to the `.lg` ones), stats as a 2x2 grid, give card under the hero, "More ways" as rows, and no "Same calling" or questions.
 - Attributes: `href` (the Give Help button; `wix/christmas.page.js` sets it from `SiteSettings.donateUrl`), `hero-image`, `story-image` (photo URLs; the defaults, `DEFAULT_HERO_IMAGE` / `DEFAULT_STORY_IMAGE`, are the two photos in the site's Wix Media). The source files are in `img/`; the hero's blur is baked into the file.
+- Versions up to `b6f329f` drew their own header (and need the Wix header hidden); later ones rely on `phx-header`.
 
 ## Shared
 
@@ -59,6 +77,7 @@ The "Christmas Donation Take Over" page, built from the Claude design artifact "
 
 ## Develop
 
+- Open `header-preview.html` for the header (with Christmas / standard buttons) and `christmas-preview.html` for the Christmas page under it.
 - `node shoot-page.cjs christmas-preview.html 375,1366` saves screenshots to `shots/`; widths under 768 use iPhone emulation, since Wix picks mobile layouts from the user agent.
 - Open `preview.html` to view the Donate tab.
 - `node shoot.cjs 375,768,1366,1920` saves screenshots to `shots/` (at the top of the page and past the hero) and prints whether the tab is visible, over the hero, and on top.

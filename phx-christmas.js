@@ -5,10 +5,10 @@
 // header, footer and nav boards), version 1796243052-5ffb, using its default
 // "Button" give option.
 //
-// The element is the whole page, header and footer included: announcement bar,
-// header (logo, menu, Get Help, the festive "Give Help"), hero + give card,
-// story, same calling, more ways to give, questions, closing CTA, footer strip.
-// Hide the Wix site header and footer on this page in Studio.
+// The element is the whole page below the site header: hero + give card, story,
+// same calling, more ways to give, questions, closing CTA, footer strip. The
+// header is the site-wide <phx-header> in the Wix header (its Christmas "Give
+// Help" opens this page at #give). Hide the Wix site footer on this page.
 //
 // It renders in place: give its Studio box the full section width and let its
 // height fit the content. Mobile (<= 767px) follows the mobile board, which
@@ -40,12 +40,6 @@
     ["PHX Primed", 400, "62137a_436791ccaddf4032be9f69408e346a59"],
     ["PHX Inclusive Sans", 400, "af5f9e_33a87f1a87bd4886831caf46261138b8"],
     ["PHX Inclusive Sans", 600, "af5f9e_26a6a571faf7430d8082522cf73f83dd"],
-    // The live header's menu fonts: Montserrat SemiBold (top items), Montserrat
-    // Regular (menu links; Wix shows them synthetic-bold, hence a family with only
-    // the regular face), and Wix's Madefor Display Bold (menu group headings).
-    ["PHX Montserrat", 600, "20910e_c370ecc518da4d789cb5320dc29bb436"],
-    ["PHX Montserrat Text", 400, "20910e_89cc2f982e6e46bd800dbfb0a7e9703d"],
-    ["PHX Madefor Display", 700, "https://static.parastorage.com/fonts/v2/f7531dde-c39a-485c-a204-c09154e8d163/v1/madefor-display-bold.woff2"],
   ]
     .map(
       ([family, weight, id]) =>
@@ -76,9 +70,6 @@
       --display: "PHX Fjalla One", "Fjalla One", Impact, sans-serif;
       --script: "PHX Primed", "Kaushan Script", cursive;
       --sans: "PHX Inclusive Sans", "Inclusive Sans", system-ui, sans-serif;
-      --menu: "PHX Montserrat", Montserrat, system-ui, sans-serif;
-      --menu-text: "PHX Montserrat Text", Montserrat, system-ui, sans-serif;
-      --menu-head: "PHX Madefor Display", "PHX Montserrat", system-ui, sans-serif;
 
       display: block;
       width: 100%;
@@ -217,91 +208,8 @@
     .closing .btn { margin-top: 24px; padding: 14px 40px; font-size: 18px; }
     .tagline { margin-top: 22px; font-size: 14px; letter-spacing: 2px; color: #e2e2e2; }
 
-    /* 01 Header: announcement bar + nav */
-    .announce { padding: 9px 16px; background: var(--navy); color: #fff; font-size: 14px; text-align: center; text-wrap: balance; }
-    .announce a { color: #fff; text-decoration: underline; }
-    .announce a:hover { color: var(--lime); }
-    header.site { position: relative; z-index: 2; background: #fff; border-bottom: 1px solid #e6e6e6; }
-    .bar { max-width: 1280px; min-height: 96px; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; gap: 32px; }
-    .logo { display: block; flex: none; line-height: 0; }
-    .logo img { height: 56px; width: auto; }
-    .logo-mark { display: none; }
-    /* Top menu as on the live header: Montserrat SemiBold, navy, orange when hovered or open.
-       The menu stretches to the bar's full height so the pointer can travel down into a panel. */
-    .menu {
-      display: flex; flex: 1; align-self: stretch; justify-content: flex-end; gap: clamp(24px, 3vw, 48px);
-      font: 600 clamp(17px, 1.4vw, 20px) / 1.2 var(--menu); white-space: nowrap;
-    }
-    .menu > a.top, .dd { display: flex; align-items: center; }
-    .top { padding: 0; border: 0; background: none; cursor: pointer; font: inherit; color: var(--navy); text-decoration: none; }
-    .top:hover, .top:focus-visible, .dd:hover .top, .top[aria-expanded="true"] { color: var(--orange); }
-    /* Dropdowns are full-width panels like the live site's: photo, script title, link groups. */
-    .mega {
-      position: absolute; top: 100%; left: 0; right: 0; z-index: 5; display: none;
-      background: #fff; border-top: 1px solid #e6e6e6; box-shadow: 0 16px 24px -12px rgba(0, 0, 0, 0.18);
-      white-space: normal; font: 400 18px / 1.6 var(--menu-text); color: #000;
-    }
-    .dd:hover .mega, .dd.open .mega { display: block; }
-    .mega-in { max-width: 1440px; margin: 0 auto; padding: 40px 32px 48px; display: flex; gap: clamp(40px, 4vw, 64px); align-items: center; }
-    .mega-photo { flex: none; width: clamp(300px, 28vw, 460px); aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px; background: var(--paper); }
-    .mega-title { font: 400 clamp(52px, 4.4vw, 62px) / 1.3 var(--script); color: var(--navy); }
-    /* Groups always sit side by side (About has three, the address being the widest). */
-    .mega-cols { display: flex; gap: clamp(32px, 4vw, 88px); margin-top: 8px; }
-    .mega-h { display: block; margin-bottom: 6px; font: 700 22px / 1.4 var(--menu-head); color: var(--navy); text-decoration: none; }
-    a.mega-h:hover { color: var(--orange); }
-    .mega ul { margin: 0; padding: 0; list-style: none; }
-    .mega li { padding: 3px 0; }
-    .mega li a, .mega b { font-weight: 700; color: #000; text-decoration: none; }
-    .mega li a:hover { color: var(--orange); }
-    .contact li > a { font-weight: 400; text-decoration: underline; }
-    .follow { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
-    .follow a { display: inline-flex; line-height: 0; }
-    .follow .subscribe { gap: 12px; align-items: center; margin-right: 16px; font: 600 16px / 1 var(--menu); color: var(--orange); text-decoration: none; line-height: 1; }
-    .follow .subscribe:hover { color: var(--navy); }
-    .ctas { display: flex; align-items: center; gap: 12px; flex: none; }
-    .get-help, .give-xmas {
-      display: inline-flex; align-items: center; min-height: 46px;
-      border-radius: 12px; font-size: 17px; font-weight: 600; text-decoration: none; white-space: nowrap;
-    }
-    .get-help { padding: 10px 20px; background: #fff; color: var(--navy); border: 2px solid var(--navy); }
-    .get-help:hover { background: #eaf2f9; color: var(--navy); }
-    /* Candy-cane "Give Help" from the nav board: red with soft white stripes, tree, star, gentle pulse. */
-    .give-xmas {
-      position: relative; gap: 10px; padding: 10px 20px 10px 14px; color: #fff;
-      background: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0) 0 12px, rgba(255, 255, 255, 0.3) 12px 17px), #c62828;
-      border: 2px solid #c62828;
-      text-shadow: 0 1px 2px rgba(80, 0, 0, 0.9), 0 0 3px rgba(80, 0, 0, 0.7);
-      animation: give-pulse 2.8s ease-in-out infinite;
-    }
-    .give-xmas:hover { color: #fff; }
-    .give-xmas .star { position: absolute; top: -5px; right: 8px; }
-    @keyframes give-pulse {
-      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(198, 40, 40, 0.45); }
-      50% { transform: scale(1.04); }
-      70% { box-shadow: 0 0 0 10px rgba(198, 40, 40, 0); }
-      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(198, 40, 40, 0); }
-    }
-    .burger { display: none; padding: 4px; border: 0; background: none; cursor: pointer; line-height: 0; }
-    .panel { border-top: 1px solid #e6e6e6; }
-    .panel ul { margin: 0; padding: 0; list-style: none; }
-    .panel > ul { max-width: 1280px; margin: 0 auto; padding: 8px 32px 16px; }
-    .panel > ul > li { border-bottom: 1px solid #eee; }
-    .panel a, .panel summary { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; color: var(--ink); text-decoration: none; font-size: 16px; }
-    .panel details { border: 0; }
-    .panel details ul { padding: 0 0 10px 16px; }
-    .panel details a { padding: 9px 0; font-size: 15px; }
-    .panel .group { padding: 10px 0 2px; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--navy); }
-    .panel .group a { padding: 0; font-size: inherit; color: inherit; }
-
     /* 08 Footer */
     .site-foot { padding: 18px; background: var(--blue); color: #1f2f4a; font-size: 15px; font-style: italic; text-align: center; }
-
-    /* Below 1200px the menu no longer fits beside the buttons: it moves behind the menu button. */
-    @media (max-width: 1199px) {
-      .menu { display: none; }
-      .bar { justify-content: space-between; min-height: 80px; }
-      .burger { display: block; }
-    }
 
     /* Tablet: the hero wraps (give card under the copy) by itself below ~1072px. */
     @media (max-width: 1099px) {
@@ -315,18 +223,6 @@
       .lg { display: none; }
       .sm { display: revert; }
 
-      .announce { padding: 7px 12px; font-size: 12px; }
-      .bar { min-height: 0; gap: 8px; padding: 10px 12px; }
-      .logo-full { display: none; }
-      .logo-mark { display: block; }
-      .logo img.logo-mark { height: 40px; }
-      .ctas { gap: 8px; }
-      .get-help, .give-xmas { min-height: 0; font-size: 14px; border-radius: 10px; }
-      .get-help { padding: 7px 10px; }
-      .give-xmas { gap: 5px; padding: 7px 8px; }
-      .give-xmas .tree { width: 13px; height: 15px; }
-      .give-xmas .star { display: none; }
-      .panel > ul { padding: 4px 20px 12px; }
       .site-foot { padding: 14px; font-size: 13px; }
 
       .hero { overflow: visible; }
@@ -395,13 +291,8 @@
       .closing .btn { margin-top: 16px; padding: 12px 30px; }
       .tagline { display: none; }
     }
-    @media (max-width: 359px) {
-      .get-help { padding: 7px 8px; }
-      .give-xmas .tree { display: none; }
-    }
     @media (prefers-reduced-motion: reduce) {
       * { transition: none !important; }
-      .give-xmas { animation: none; }
     }
   `;
 
@@ -419,135 +310,6 @@
     gift: `<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 9 C11 9 7 7.5 8.5 4.5 C10 2 13.5 4.5 15 9 C16.5 4.5 20 2 21.5 4.5 C23 7.5 19 9 15 9 Z" fill="#8FBFE0"/><rect x="2" y="9" width="26" height="6" rx="1" fill="#8FBFE0"/><rect x="4" y="16.5" width="22" height="12.5" rx="1" fill="#8FBFE0"/><rect x="13.5" y="9" width="3" height="20" fill="#fff"/></svg>`,
   };
 
-  const SITE = "https://www.phoenix610.org";
-  const PRESS_URL = `${SITE}/post/house-of-refuge-sunnyslope-is-now-phoenix-6-10`;
-  const GET_HELP_URL = `${SITE}/request-housing`;
-  // Logos from the site's Wix Media, cropped and sized by Wix's image service.
-  const LOGO =
-    "https://static.wixstatic.com/media/739bab_65e684f123eb4d3ba830272e7af842ec~mv2.png/v1/crop/x_600,y_800,w_3800,h_855/fill/w_640,h_144,al_c,q_90,enc_auto/phoenix-610-logo.png";
-  const MARK =
-    "https://static.wixstatic.com/media/739bab_006396f7e2f94b3c8532b7ffbd3ace91~mv2.png/v1/crop/x_590,y_1092,w_3820,h_2382/fill/w_128,h_80,al_c,q_90,enc_auto/phoenix-610-mark.png";
-
-  // The live site's menu, copied from its Wix header (2026-12-03): each dropdown is
-  // a photo, a script title and link groups. A group heading with a URL is a link,
-  // as on the live site. "contact" is the Stay Connected block.
-  const media = (id, crop) =>
-    `https://static.wixstatic.com/media/${id}~mv2.jpg/v1/fill/w_920,h_690,${crop},q_80,enc_auto/phx-menu.jpg`;
-  const EMAIL = "info@refugesunnyslope.com";
-  const PHONE = "(602) 678-0223";
-  const SUBSCRIBE_URL = "http://eepurl.com/dhe9CX";
-  const INSTAGRAM_URL = "https://www.instagram.com/refugesunnyslope/";
-  const FACEBOOK_URL = "https://www.facebook.com/House.of.Refuge.Sunnyslope";
-  const MENU = [
-    { label: "Home", url: "/" },
-    {
-      label: "About",
-      photo: media("d62baa_c32e1aa16a7341adba3d4ec3cdd1d29e", "fp_0.51_0.37"),
-      groups: [
-        ["Our Story", "/our-story", [["Mission", "/our-story"], ["Vision", "/our-story"], ["History", "/our-story"]]],
-        ["About Us", null, [["Leadership", "/leadership"], ["Stories", "/stories"], ["Annual Impact", "/god-at-work"]]],
-        ["Stay Connected", null, "contact"],
-      ],
-    },
-    {
-      label: "Get Involved",
-      photo: media("739bab_4190310740fc4f25b73e68b9f9ae4660", "fp_0.49_0.25"),
-      groups: [
-        ["Volunteer", "/volunteer", [["Ways to Volunteer", "/volunteer"], ["Apply to Volunteer", "/volunteer-application"], ["Current Needs", "/volunteer"]]],
-        ["Donate", null, [["Give", "/give"], ["AZ Tax Credit", "/az-tax-credit"], ["Fundraising", "/fundraising"]]],
-        ["Community", null, [
-          ["Upcoming Events", "/events"], ["Prayer List", "/prayers"],
-          ["Amazon Wishlist", "https://www.amazon.com/registries/gl/guest-view/2F017XP2LRQP2"],
-          ["In-Kind Donations", "/in-kind-donations"], ["Partners", "/partners"], ["Latest News & Needs", "/news"],
-        ]],
-      ],
-    },
-    {
-      label: "Housing",
-      photo: media("d62baa_283c06e237014d22a4d5ace7762f5957", "al_c"),
-      groups: [
-        ["Programs", null, [["Women", "/women"], ["Women with Children", "/families"], ["Men", "/men"], ["Request Housing", "/request-housing"]]],
-      ],
-    },
-  ];
-  const abs = (u) => (u.startsWith("/") ? SITE + u : u);
-  const ext = (u) => (/^https?:/.test(u) && !u.startsWith(SITE) ? ' target="_blank" rel="noopener noreferrer"' : "");
-  const amp = (t) => t.replace(/&/g, "&amp;");
-  const link = ([l, u], cls = "") => `<a${cls ? ` class="${cls}"` : ""} href="${abs(u)}"${ext(u)}>${amp(l)}</a>`;
-
-  const SOCIAL = {
-    mail: `<svg width="30" height="24" viewBox="0 0 30 24" aria-hidden="true"><rect x="1" y="1" width="28" height="22" rx="2" fill="none" stroke="#E58F65" stroke-width="1.6"/><path d="M2 3 L15 13 L28 3" fill="none" stroke="#E58F65" stroke-width="1.6" stroke-linejoin="round"/></svg>`,
-    instagram: `<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15"/><rect x="8" y="8" width="14" height="14" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="15" cy="15" r="3.3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="19.4" cy="10.6" r="1" fill="#fff"/></svg>`,
-    facebook: `<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15"/><path d="M16.4 30 V18.6 H20 L20.6 14.4 H16.4 V11.9 C16.4 10.7 16.8 9.9 18.5 9.9 H20.7 V6.2 C20.3 6.1 19 6 17.6 6 C14.4 6 12.3 7.9 12.3 11.5 V14.4 H8.8 V18.6 H12.3 V30 Z" fill="#fff"/></svg>`,
-  };
-  const CONTACT = /* html */ `
-    <ul class="contact">
-      <li><b>Mailing Address:</b><br>9844 N 7th Place, Phoenix, AZ 85020</li>
-      <li><b>Email:</b> <a href="mailto:${EMAIL}">${EMAIL}</a></li>
-      <li><b>Phone:</b> <a href="tel:+16026780223" style="text-decoration:none">${PHONE}</a></li>
-    </ul>
-    <div class="follow">
-      <a class="subscribe" href="${SUBSCRIBE_URL}"${ext(SUBSCRIBE_URL)}>${SOCIAL.mail}Subscribe</a>
-      <a href="${INSTAGRAM_URL}"${ext(INSTAGRAM_URL)} aria-label="Instagram">${SOCIAL.instagram}</a>
-      <a href="${FACEBOOK_URL}"${ext(FACEBOOK_URL)} aria-label="Facebook">${SOCIAL.facebook}</a>
-    </div>`;
-
-  const navDesktop = MENU.map((m, i) =>
-    m.groups
-      ? `<div class="dd"><button class="top" type="button" aria-expanded="false" aria-controls="mega${i}">${amp(m.label)}</button>
-          <div class="mega" id="mega${i}"><div class="mega-in">
-            <img class="mega-photo" src="${m.photo}" alt="" loading="lazy">
-            <div><p class="mega-title">${amp(m.label)}</p><div class="mega-cols">${m.groups
-              .map(([h, u, items]) => `<div>${u ? link([h, u], "mega-h") : `<p class="mega-h">${amp(h)}</p>`}${
-                items === "contact" ? CONTACT : `<ul>${items.map((it) => `<li>${link(it)}</li>`).join("")}</ul>`
-              }</div>`)
-              .join("")}</div></div>
-          </div></div></div>`
-      : `<a class="top" href="${abs(m.url)}">${amp(m.label)}</a>`,
-  ).join("");
-
-  // Phone menu: one expandable item per dropdown, its groups as small headings.
-  const CONTACT_LINKS = [
-    [`Email ${EMAIL}`, `mailto:${EMAIL}`], [`Call ${PHONE}`, "tel:+16026780223"],
-    ["Subscribe", SUBSCRIBE_URL], ["Instagram", INSTAGRAM_URL], ["Facebook", FACEBOOK_URL],
-  ];
-  const navPanel = MENU.map((m) =>
-    m.groups
-      ? `<li><details><summary>${amp(m.label)}</summary><ul>${m.groups
-          .map(([h, u, items]) =>
-            `<li class="group">${u ? link([h, u]) : amp(h)}</li>${(items === "contact" ? CONTACT_LINKS : items)
-              .map((it) => `<li>${link(it)}</li>`).join("")}`)
-          .join("")}</ul></details></li>`
-      : `<li>${link([m.label, m.url])}</li>`,
-  ).join("");
-
-  const TREE = `<svg class="tree" width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path d="M11 1 L16 8 H13.5 L18 14 H15 L20 20 H2 L7 14 H4 L8.5 8 H6 Z" fill="#fff" stroke="#7A1010" stroke-width="1" stroke-linejoin="round"/><rect x="9" y="20" width="4" height="3.5" fill="#fff" stroke="#7A1010" stroke-width="1"/></svg>`;
-  const STAR = `<svg class="star" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0 L7.2 4.8 L12 6 L7.2 7.2 L6 12 L4.8 7.2 L0 6 L4.8 4.8 Z" fill="#CAE789"/></svg>`;
-
-  const HEADER = /* html */ `
-    <div class="announce">
-      <span class="lg">Same mission. New name. House of Refuge Sunnyslope is now Phoenix 6:10. <a href="${PRESS_URL}">Learn more</a></span>
-      <span class="sm">Same mission. New name. Formerly House of Refuge Sunnyslope.</span>
-    </div>
-    <header class="site">
-      <div class="bar">
-        <a class="logo" href="${SITE}/" aria-label="Phoenix 6:10 home">
-          <img class="logo-full" src="${LOGO}" alt="" width="214" height="48">
-          <img class="logo-mark" src="${MARK}" alt="" width="64" height="40">
-        </a>
-        <nav class="menu" aria-label="Main">${navDesktop}</nav>
-        <div class="ctas">
-          <a class="get-help" href="${GET_HELP_URL}">Get Help</a>
-          <a class="give-xmas" href="#give" data-to-give>${TREE}Give Help${STAR}</a>
-          <button class="burger" type="button" aria-expanded="false" aria-controls="panel" aria-label="Menu">
-            <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="#4D4D4D" stroke-width="2" stroke-linecap="round"/></svg>
-          </button>
-        </div>
-      </div>
-      <nav class="panel" id="panel" aria-label="Main menu" hidden><ul>${navPanel}</ul></nav>
-    </header>
-  `;
-
   const FOOTER = `<footer class="site-foot">Formerly House of Refuge Sunnyslope</footer>`;
 
   const ADDRESS = `House of Refuge Sunnyslope, Inc. (dba Phoenix 6:10)<br>9844 N 7th Place<br>Phoenix, AZ 85020`;
@@ -559,7 +321,6 @@
     `<div>${ICONS[icon]}<div class="num">${num}</div><div class="stat-label"><span class="lg">${long}</span><span class="sm">${short}</span></div></div>`;
 
   const HTML = /* html */ `
-    ${HEADER}
     <main>
     <section class="hero" aria-labelledby="phx-xmas-title">
       <div class="photo" aria-hidden="true"></div>
@@ -687,7 +448,6 @@
       if (this.shadowRoot) {
         // Reattached after a disconnect: put back the listeners it removed.
         addEventListener("hashchange", this.onHash);
-        document.addEventListener("click", this.onDocClick);
         return;
       }
       ensureFonts();
@@ -709,78 +469,26 @@
         const settle = Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]);
         settle.then(() => requestAnimationFrame(() => this.goToGive(false)));
       }
-      this.setupMenus(root);
       this.render();
     }
 
     disconnectedCallback() {
       // Wix navigates between pages without reloading: drop the page-level listeners.
       removeEventListener("hashchange", this.onHash);
-      document.removeEventListener("click", this.onDocClick);
     }
 
     // Scroll to the give card. Focus its button too when a visitor clicked a link,
     // so keyboard users land on it; not on arrival, which shouldn't move focus.
+    // If Wix keeps the site header pinned at the top, stop below it.
     goToGive(fromClick) {
       const card = this.shadowRoot.getElementById("give");
       const smooth = fromClick && !matchMedia("(prefers-reduced-motion: reduce)").matches;
-      card.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+      const header = document.getElementById("SITE_HEADER") || document.querySelector("header");
+      const hb = header && header.getBoundingClientRect();
+      const pinned = hb && hb.bottom > 0 && hb.top <= 0 && /fixed|sticky/.test(getComputedStyle(header).position);
+      const top = card.getBoundingClientRect().top + scrollY - (pinned ? hb.bottom : 0) - (matchMedia("(max-width: 767px)").matches ? 16 : 24);
+      scrollTo({ top: Math.max(0, top), behavior: smooth ? "smooth" : "auto" });
       if (fromClick) setTimeout(() => card.querySelector("[data-give]").focus({ preventScroll: true }), smooth ? 600 : 0);
-    }
-
-    setupMenus(root) {
-      const dds = [...root.querySelectorAll(".dd")];
-      const closeAll = (except) =>
-        dds.forEach((dd) => {
-          if (dd === except) return;
-          dd.classList.remove("open");
-          dd.querySelector(".top").setAttribute("aria-expanded", "false");
-        });
-      dds.forEach((dd) => {
-        const btn = dd.querySelector(".top");
-        btn.addEventListener("click", () => {
-          const open = !dd.classList.contains("open");
-          closeAll(dd);
-          dd.classList.toggle("open", open);
-          btn.setAttribute("aria-expanded", String(open));
-        });
-        dd.addEventListener("focusout", (e) => {
-          if (!dd.contains(e.relatedTarget)) closeAll();
-        });
-        // Hovering another dropdown closes one that was opened by click, so two never overlap.
-        dd.addEventListener("mouseenter", () => closeAll(dd));
-      });
-      // Menu photos load lazily (hidden until a panel opens); fetch them once the page has settled.
-      setTimeout(() => root.querySelectorAll(".mega-photo").forEach((img) => (img.loading = "eager")), 2500);
-
-      const burger = root.querySelector(".burger");
-      const panel = root.getElementById("panel");
-      const setPanel = (open) => {
-        panel.hidden = !open;
-        burger.setAttribute("aria-expanded", String(open));
-      };
-      burger.addEventListener("click", () => setPanel(panel.hidden));
-      // The panel only exists below 1200px; close it if the window grows past that.
-      matchMedia("(min-width: 1200px)").addEventListener("change", (e) => e.matches && setPanel(false));
-
-      root.addEventListener("keydown", (e) => {
-        if (e.key !== "Escape") return;
-        const open = dds.find((dd) => dd.classList.contains("open"));
-        if (open) {
-          closeAll();
-          open.querySelector(".top").focus();
-        } else if (!panel.hidden) {
-          setPanel(false);
-          burger.focus();
-        }
-      });
-      // A click anywhere outside an open dropdown closes it.
-      this.onDocClick = (e) => {
-        if (!e.composedPath().some((n) => n instanceof Element && n.classList.contains("dd"))) closeAll();
-      };
-      document.addEventListener("click", this.onDocClick);
-      // Jumping to the give card from the header closes the menu panel.
-      root.querySelectorAll("[data-to-give]").forEach((a) => a.addEventListener("click", () => setPanel(false)));
     }
 
     attributeChangedCallback() {

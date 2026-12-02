@@ -9,10 +9,18 @@
   </style>
 </head>
 <body>
-  <!-- The Wix site header and footer are hidden on this page; the element draws its own. -->
-  <!-- In Wix this is the Custom Element, full width, height fitting its content. -->
+  <!-- Stands in for the Wix site header, with <phx-header> in it. -->
+  <header><phx-header></phx-header></header>
+  <!-- In Wix this is the Custom Element, full width, height fitting its content. The Wix footer is hidden on this page. -->
   <phx-christmas></phx-christmas>
-  
+
+  <script src="phx-header.js"></script>
   <script src="phx-christmas.js"></script>
+  <script>
+    // What wix/masterPage.js does from the CMS: Christmas mode, pointing at this page.
+    const h = document.querySelector("phx-header");
+    h.setAttribute("christmas-url", location.href.split("#")[0]);
+    h.setAttribute("mode", "christmas");
+  </script>
 </body>
 </html>

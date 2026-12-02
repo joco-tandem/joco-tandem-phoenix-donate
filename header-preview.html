@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>phx-header preview</title>
+<style>
+  body { margin: 0; font: 15px/1.5 system-ui, sans-serif; background: #f0f0f0; }
+  .tools { position: fixed; right: 12px; bottom: 12px; z-index: 100; display: flex; gap: 6px; padding: 8px; background: #fff; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,.2); }
+  .tools button { padding: 6px 10px; border: 1px solid #09509a; border-radius: 6px; background: #fff; color: #09509a; cursor: pointer; }
+  main { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+  .fake { height: 1400px; background: linear-gradient(#ccd, #eef); border-radius: 12px; }
+</style>
+</head>
+<body>
+<!-- Stands in for the Wix site header; Velo sets these attributes from the CMS. -->
+<phx-header></phx-header>
+<main>
+  <p>Page content. The buttons bottom right do what the CMS switch does.</p>
+  <div class="fake"></div>
+</main>
+<div class="tools">
+  <button data-mode="christmas">Christmas</button>
+  <button data-mode="standard">Standard</button>
+  <button data-mode="expired">Christmas, past end date</button>
+</div>
+<script src="phx-header.js"></script>
+<script>
+  // Simulates wix/masterPage.js answering after a moment.
+  const h = document.querySelector("phx-header");
+  const set = (mode) => {
+    h.setAttribute("christmas-url", "https://www.phoenix610.org/christmas-give");
+    h.setAttribute("christmas-until", mode === "expired" ? "2026-01-15" : "2027-01-15");
+    h.setAttribute("mode", mode === "standard" ? "standard" : "christmas");
+  };
+  setTimeout(() => set(new URLSearchParams(location.search).get("mode") || "christmas"), 600);
+  document.querySelectorAll(".tools button").forEach((b) => b.addEventListener("click", () => set(b.dataset.mode)));
+</script>
+</body>
+</html>
