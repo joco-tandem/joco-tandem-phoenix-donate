@@ -242,10 +242,11 @@
       white-space: normal; font: 400 18px / 1.6 var(--menu-text); color: #000;
     }
     .dd:hover .mega, .dd.open .mega { display: block; }
-    .mega-in { max-width: 1280px; margin: 0 auto; padding: 40px 32px 48px; display: flex; gap: clamp(40px, 4vw, 64px); align-items: center; }
+    .mega-in { max-width: 1440px; margin: 0 auto; padding: 40px 32px 48px; display: flex; gap: clamp(40px, 4vw, 64px); align-items: center; }
     .mega-photo { flex: none; width: clamp(300px, 28vw, 460px); aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px; background: var(--paper); }
     .mega-title { font: 400 clamp(52px, 4.4vw, 62px) / 1.3 var(--script); color: var(--navy); }
-    .mega-cols { display: flex; flex-wrap: wrap; gap: 24px clamp(40px, 5vw, 96px); margin-top: 8px; }
+    /* Groups always sit side by side (About has three, the address being the widest). */
+    .mega-cols { display: flex; gap: clamp(32px, 4vw, 88px); margin-top: 8px; }
     .mega-h { display: block; margin-bottom: 6px; font: 700 22px / 1.4 var(--menu-head); color: var(--navy); text-decoration: none; }
     a.mega-h:hover { color: var(--orange); }
     .mega ul { margin: 0; padding: 0; list-style: none; }
