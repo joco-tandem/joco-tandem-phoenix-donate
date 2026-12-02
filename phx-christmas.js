@@ -589,7 +589,12 @@
     }
 
     connectedCallback() {
-      if (this.shadowRoot) return;
+      if (this.shadowRoot) {
+        // Reattached after a disconnect: put back the listeners it removed.
+        addEventListener("hashchange", this.onHash);
+        document.addEventListener("click", this.onDocClick);
+        return;
+      }
       ensureFonts();
       const root = this.attachShadow({ mode: "open" });
       root.innerHTML = `<style>${CSS}</style>${HTML}`;
@@ -597,14 +602,35 @@
       root.querySelectorAll("[data-to-give]").forEach((a) =>
         a.addEventListener("click", (e) => {
           e.preventDefault();
-          const card = root.getElementById("give");
-          const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
-          card.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
-          setTimeout(() => card.querySelector("[data-give]").focus({ preventScroll: true }), smooth ? 600 : 0);
+          this.goToGive(true);
         }),
       );
+      // Arriving with #give in the address (e.g. the site-wide "Give Help" button
+      // linking to this page's #give) or changing to it later: scroll to the card.
+      // On arrival, wait for the fonts so the layout has settled first.
+      this.onHash = () => location.hash === "#give" && this.goToGive(true);
+      addEventListener("hashchange", this.onHash);
+      if (location.hash === "#give") {
+        const settle = Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]);
+        settle.then(() => requestAnimationFrame(() => this.goToGive(false)));
+      }
       this.setupMenus(root);
       this.render();
+    }
+
+    disconnectedCallback() {
+      // Wix navigates between pages without reloading: drop the page-level listeners.
+      removeEventListener("hashchange", this.onHash);
+      document.removeEventListener("click", this.onDocClick);
+    }
+
+    // Scroll to the give card. Focus its button too when a visitor clicked a link,
+    // so keyboard users land on it; not on arrival, which shouldn't move focus.
+    goToGive(fromClick) {
+      const card = this.shadowRoot.getElementById("give");
+      const smooth = fromClick && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+      card.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+      if (fromClick) setTimeout(() => card.querySelector("[data-give]").focus({ preventScroll: true }), smooth ? 600 : 0);
     }
 
     setupMenus(root) {
@@ -650,9 +676,10 @@
         }
       });
       // A click anywhere outside an open dropdown closes it.
-      document.addEventListener("click", (e) => {
+      this.onDocClick = (e) => {
         if (!e.composedPath().some((n) => n instanceof Element && n.classList.contains("dd"))) closeAll();
-      });
+      };
+      document.addEventListener("click", this.onDocClick);
       // Jumping to the give card from the header closes the menu panel.
       root.querySelectorAll("[data-to-give]").forEach((a) => a.addEventListener("click", () => setPanel(false)));
     }
