@@ -91,7 +91,7 @@
     .announce a:hover { color: #cae789; }
     .announce .sm { display: none; }
     :host([no-announcement]) .announce { display: none; }
-    header { position: relative; background: #fff; border-bottom: 1px solid #e6e6e6; }
+    header { position: relative; background: #fff; }
     .bar { max-width: 1280px; min-height: 95px; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; gap: 32px; }
     .logo { display: block; flex: none; line-height: 0; }
     .logo img { height: 56px; width: auto; }
