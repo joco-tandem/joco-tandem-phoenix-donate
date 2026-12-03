@@ -25,7 +25,7 @@ Where the element sits on the page and how big its box is don't matter: the tab 
 
 Pin a tag (for example `v1.0.0`) so a change only goes live when the URL in Studio is updated.
 
-Give the element the ID `phxDonate` in Studio. `wix/masterPage.js` then sets its link from the CMS (`SiteSettings.donateUrl`) and reports its clicks; pages without the tab are skipped.
+Give the Donate tab element on **Home** and on **Our Story** the ID `phxDonate` in Studio. `wix/masterPage.js` then sets its link and text from the CMS (`SiteSettings.donateUrl`, `donateLabel` "Donate Button Text"; empty = the defaults) and reports its clicks. Pages without the tab, or without the header, are skipped; nothing throws.
 
 ## Behaviour
 
@@ -39,7 +39,7 @@ Give the element the ID `phxDonate` in Studio. `wix/masterPage.js` then sets its
 | Attribute | Default |
 |---|---|
 | `href` | the Bloomerang form (`crm.bloomerang.co/HostedDonation?…WidgetId=4547584`) |
-| `label` | `Donate` |
+| `label` | `Donate` (Velo sets it from `SiteSettings.donateLabel`) |
 | `after` | the first page section outside the header that isn't a site-wide shared section (Wix id without `_r_`); any CSS selector to wait for a different section |
 
 The donation link for every page comes from the CMS (`donateUrl`, see **Shared**). `DEFAULT_HREF` in `phx-donate.js` is only the fallback when that field is empty or the CMS can't be read.
@@ -51,7 +51,7 @@ The site-wide header: the blue "Same mission. New name." strip from the design (
 - **Server URL:** `https://cdn.jsdelivr.net/gh/joco-tandem/joco-tandem-phoenix-donate@<tag>/phx-header.js`, **Tag name:** `phx-header`
 - In Studio, empty the site header (hide its old contents first, delete them once the new one is checked) and put the element inside it, stretched to the full width. Give it the ID `phxHeader`. Heights: desktop 134px, tablet 118px, mobile 100px (the strip is 38/38/40px of that). Dropdowns and the phone menu open below it, over the page.
 - The strip replaces the site's green "new name" banner section: hide that banner site-wide, or add the attribute `no-announcement` to drop the strip (heights then 96/80/60px).
-- Add `wix/masterPage.js` as the site's global page code (masterPage.js), and `wix/public/give-tracking.js` as the public file `public/give-tracking.js`. One CMS query sets the header's attributes and the Donate tab's link.
+- **Merge** `wix/masterPage.js` into the site's existing global page code (masterPage.js): the live site already has Donate-tab code that reads `donateLabel`/`donateUrl`, so check what's there with Joco first. Also add `wix/public/give-tracking.js` as the public file `public/give-tracking.js`. One CMS query sets the header's attributes and the Donate tab's link.
 - **CMS control** (Site Settings collection, its one item):
   - `christmasHeader` (Christmas header on): on = red candy-cane "Give Help" with tree, star and pulse, linking to the Christmas page's give card (`#give`); off = plain navy "Give Help" to `/give`.
   - `christmasPageUrl` (Christmas page URL): the Christmas page. Christmas mode needs it.
