@@ -14,6 +14,10 @@
 //   href   donation URL (defaults to the Bloomerang hosted donation form)
 //   label  button text (defaults to "Donate")
 //   after  CSS selector of the section to wait for (defaults to the hero, see hero())
+//
+// Events: "phx-give-click" on the element when the tab is clicked, detail
+// { source: "donate-tab", href }. The link still opens as usual; Velo can
+// listen with $w("#phxDonate").on("phx-give-click", ...) to report it.
 (() => {
   const TAG = "phx-donate";
   if (customElements.get(TAG)) return;
@@ -87,6 +91,9 @@
       const root = portal.attachShadow({ mode: "open" });
       root.innerHTML = `<style>${CSS}</style><a target="_blank" rel="noopener noreferrer">${ICON}<span></span></a>`;
       document.body.appendChild(portal);
+      root.querySelector("a").addEventListener("click", (e) => {
+        if (owner) owner.dispatchEvent(new CustomEvent("phx-give-click", { detail: { source: "donate-tab", href: e.currentTarget.href } }));
+      });
       this.render();
 
       let queued = false;
