@@ -315,79 +315,202 @@
     gift: `<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 9 C11 9 7 7.5 8.5 4.5 C10 2 13.5 4.5 15 9 C16.5 4.5 20 2 21.5 4.5 C23 7.5 19 9 15 9 Z" fill="#8FBFE0"/><rect x="2" y="9" width="26" height="6" rx="1" fill="#8FBFE0"/><rect x="4" y="16.5" width="22" height="12.5" rx="1" fill="#8FBFE0"/><rect x="13.5" y="9" width="3" height="20" fill="#fff"/></svg>`,
   };
 
-  const FOOTER = `<footer class="site-foot">Formerly House of Refuge Sunnyslope</footer>`;
-
-  const ADDRESS = `House of Refuge Sunnyslope, Inc. (dba Phoenix 6:10)<br>9844 N 7th Place<br>Phoenix, AZ 85020`;
   const TAX_URL = "https://www.phoenix610.org/az-tax-credit";
   const NEEDS_URL = "https://www.phoenix610.org/in-kind-donations";
 
-  // Short-copy variants for mobile sit next to the long ones (.lg / .sm).
-  const stat = (icon, num, long, short) =>
-    `<div>${ICONS[icon]}<div class="num">${num}</div><div class="stat-label"><span class="lg">${long}</span><span class="sm">${short}</span></div></div>`;
+  // The page's copy. Each key is a field of the CMS item "Christmas Page"
+  // (ChristmasPage collection), which wix/christmas.page.js passes in as the
+  // "content" attribute. An empty field there falls back to the text here; an
+  // empty "...Mobile" field shows the CMS desktop text when that's filled in.
+  // In the text, *words* turn lime green (lead, closing), **words** are bold,
+  // [words](https://...) is a link, and a line break is kept.
+  const DEFAULTS = {
+    eyebrow: "Christmas at Phoenix 6:10",
+    titleLead: "Welcome",
+    titleScript: "Home",
+    verse: '"She wrapped him in bands of cloth, and laid him in a feeding trough, because there was no room for them in the inn."',
+    verseRef: "LUKE 2:7",
+    lead: "This Christmas, someone will arrive at our door with a baby and a backpack. Your generosity helps us open that door with two simple but meaningful words: *Welcome home.*",
+    leadMobile: "This Christmas, someone will arrive at our door with a baby and a backpack. Your gift helps make room for them, and helps us say two words: *Welcome home.*",
+    thanks: "Whether this is your first gift or you have given for years, thank you for helping open the door.",
 
-  const HTML = /* html */ `
+    impactTitle: "OUR IMPACT",
+    impactDates: "January 1 to October 31, 2026",
+    impactDatesMobile: "Jan 1 to Oct 31, 2026",
+    stat1Number: "305",
+    stat1Label: "people received housing and Christ-centered support",
+    stat1LabelMobile: "people served",
+    stat2Number: "167",
+    stat2Label: "mothers and children served",
+    stat2LabelMobile: "mothers and children",
+    stat3Number: "91,500",
+    stat3Label: "resident-days of housing and support",
+    stat3LabelMobile: "resident-days of support",
+    stat4Number: "76%",
+    stat4Label: "moved into stable housing*",
+    stat4LabelMobile: "",
+    impactNote: "*Of residents who stayed at least six months this year, not counting those still enrolled.",
+    impactNoteMobile: "*Of residents who stayed 6+ months, not counting those still enrolled.",
+
+    giveTitle: "Give before December 31",
+    giveIntro: 'Help make room for the next "Welcome home." First gift or fiftieth, you are welcome here.',
+    giveCheck1: "Give once or every month",
+    giveCheck2: "Secure giving through Bloomerang",
+    giveCheck3: "Every gift helps someone rebuild",
+    giveButton: "Give Help",
+    giveNote: "Opens our secure giving page in a new tab.",
+
+    storyEyebrow: "What your gift makes possible",
+    storyTitle: "A baby. A backpack. A new beginning.",
+    storyImageAlt: "Jewel smiling and holding her baby daughter outside on a sunny day",
+    person1Name: "Jewel",
+    person1Story: "Jewel lost her job, then her apartment. She came to us with her baby and a backpack. Through Bible study, parenting classes and a steady job, she rebuilt. Eight months later, she and her daughter moved into a home of their own.",
+    person1StoryMobile: "Jewel came with her baby and a backpack. Eight months later, they moved into a home of their own.",
+    person2Name: "Pedro",
+    person2Story: "Addiction cost Pedro his job and his home. He got clean and found structure and people to walk with him here. Today he has graduated, works steadily, bought a car and has a place of his own.",
+    person2StoryMobile: "Pedro rebuilt after addiction cost him everything. Today he works, drives his own car and has a place of his own.",
+    person2Quote: "They gave me a chance.",
+
+    callingEyebrow: "Same calling, new name",
+    callingText: "House of Refuge Sunnyslope is now Phoenix 6:10, with the same mission: **Love, House, and Equip people experiencing homelessness.** Every journey begins with: **“Welcome home.”** Through shelter, case management, life skills, and biblical teaching, we build hope.",
+    callingPill1: "Safe housing",
+    callingPill2: "Case management",
+    callingPill3: "Life skills",
+    callingPill4: "Biblical teaching",
+
+    waysTitle: "More ways to give",
+    monthlyTitle: "Give monthly",
+    monthlyText: "Steady support residents can count on all year.",
+    monthlyLink: "Choose Monthly above",
+    taxTitle: "AZ Tax Credit",
+    taxText: "Your gift may lower your Arizona state taxes dollar for dollar.",
+    taxLink: "Learn more",
+    mailTitle: "Mail a check",
+    mailAddress: "House of Refuge Sunnyslope, Inc. (dba Phoenix 6:10)\n9844 N 7th Place\nPhoenix, AZ 85020",
+    essentialsTitle: "Give essentials",
+    essentialsText: "Drop off everyday items Monday to Friday, 9am to 1pm.",
+    essentialsLink: "See current needs",
+
+    faqTitle: "Questions",
+
+    closingScript: "Welcome home.",
+    closingTitle: 'Please give before December 31 and help make the next "Welcome home" possible.',
+    closingTitleMobile: "Help make the next one possible.",
+    closingButton: "Give Help",
+    closingTagline: "A PLACE TO REBUILD, RESTORE, AND RISE",
+
+    footerText: "Formerly House of Refuge Sunnyslope",
+  };
+
+  // The questions: the ChristmasFaq collection (question, answer, sortOrder).
+  const DEFAULT_FAQ = [
+    { question: "Where does my gift go?", answer: "Your donations support the overall operations of the ministry or you can designate to a specific campaign." },
+    { question: "Can I give to a specific resident?", answer: "No, but you can give to our resident needs fund, which covers things like medical and dental care, career prep and car repair." },
+    { question: "Do you accept in-kind donations?", answer: `Yes, Monday through Friday, 9am to 1pm. See [our current needs](${NEEDS_URL}) for the items we're looking for.` },
+  ];
+
+  // Where the last CMS copy is kept, so a returning visitor sees it straight away
+  // instead of the built-in copy changing under them once Velo has run.
+  const CACHE_KEY = "phx-christmas-content";
+
+  const esc = (s) =>
+    String(s).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
+
+  // CMS text to HTML: escaped first, then [link](url), **bold**, *lime* and line breaks.
+  // Links only to https:// addresses or site paths, opened in the whole window.
+  const rich = (s) =>
+    esc(s)
+      .replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+|\/[^\s)]*)\)/g, '<a href="$2" target="_top">$1</a>')
+      .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+      .replace(/\*(.+?)\*/g, "<em>$1</em>")
+      .replace(/\r?\n/g, "<br>");
+
+  // The copy to show: the CMS item (raw) over the defaults. Wix leaves empty fields
+  // out of an item, so a missing field and an empty one are the same here.
+  // A "...Mobile" field: the CMS mobile text, else the CMS desktop text (so an edit
+  // to the desktop text isn't left behind on phones), else the built-in mobile text.
+  function resolve(raw) {
+    const get = (k) => (raw && typeof raw[k] === "string" ? raw[k].trim() : "");
+    const c = {};
+    for (const [k, def] of Object.entries(DEFAULTS)) {
+      c[k] = k.endsWith("Mobile") ? get(k) || get(k.slice(0, -6)) || def : get(k) || def;
+    }
+    const ok = (f) => f && typeof f.question === "string" && f.question.trim() && typeof f.answer === "string" && f.answer.trim();
+    const faq = raw && Array.isArray(raw.faq) ? raw.faq.filter(ok) : [];
+    c.faq = faq.length ? faq : DEFAULT_FAQ;
+    return c;
+  }
+
+  // Desktop and mobile copy side by side (.lg / .sm); once when they're the same.
+  const pair = (c, key, fmt = rich) => {
+    const lg = fmt(c[key]);
+    const sm = c[key + "Mobile"] ? fmt(c[key + "Mobile"]) : lg;
+    return lg === sm ? lg : `<span class="lg">${lg}</span><span class="sm">${sm}</span>`;
+  };
+
+  const stat = (c, icon, n) =>
+    `<div>${ICONS[icon]}<div class="num">${esc(c[`stat${n}Number`])}</div><div class="stat-label">${pair(c, `stat${n}Label`)}</div></div>`;
+
+  const html = (c) => /* html */ `
     <main>
     <section class="hero" aria-labelledby="phx-xmas-title">
       <div class="photo" aria-hidden="true"></div>
       <div class="hero-inner">
         <div class="copy">
-          <p class="eyebrow">Christmas at Phoenix 6:10</p>
-          <h1 id="phx-xmas-title">Welcome <span class="script">Home</span></h1>
+          <p class="eyebrow">${esc(c.eyebrow)}</p>
+          <h1 id="phx-xmas-title">${esc(c.titleLead)} <span class="script">${esc(c.titleScript)}</span></h1>
           <figure>
-            <blockquote>"She wrapped him in bands of cloth, and laid him in a feeding trough, because there was no room for them in the inn."</blockquote>
-            <figcaption>LUKE 2:7</figcaption>
+            <blockquote>${esc(c.verse)}</blockquote>
+            <figcaption>${esc(c.verseRef)}</figcaption>
           </figure>
-          <p class="lead">
-            <span class="lg">This Christmas, someone will arrive at our door with a baby and a backpack. Your generosity helps us open that door with two simple but meaningful words: <em>Welcome home.</em></span>
-            <span class="sm">This Christmas, someone will arrive at our door with a baby and a backpack. Your gift helps make room for them, and helps us say two words: <em>Welcome home.</em></span>
-          </p>
-          <p class="thanks">Whether this is your first gift or you have given for years, thank you for helping open the door.</p>
+          <p class="lead">${pair(c, "lead")}</p>
+          <p class="thanks">${rich(c.thanks)}</p>
 
           <div class="impact">
             <div class="impact-head">
-              <span class="impact-title">OUR IMPACT</span>
-              <span class="impact-date"><span class="lg">January 1 to October 31, 2026</span><span class="sm">Jan 1 to Oct 31, 2026</span></span>
+              <span class="impact-title">${esc(c.impactTitle)}</span>
+              <span class="impact-date">${pair(c, "impactDates", esc)}</span>
             </div>
             <div class="stats">
-              ${stat("people", "305", "people received housing and Christ-centered support", "people served")}
-              ${stat("family", "167", "mothers and children served", "mothers and children")}
-              ${stat("house", "91,500", "resident-days of housing and support", "resident-days of support")}
-              ${stat("arrow", "76%", "moved into stable housing*", "moved into stable housing*")}
+              ${stat(c, "people", 1)}
+              ${stat(c, "family", 2)}
+              ${stat(c, "house", 3)}
+              ${stat(c, "arrow", 4)}
             </div>
-            <p class="impact-note"><span class="lg">*Of residents who stayed at least six months this year, not counting those still enrolled.</span><span class="sm">*Of residents who stayed 6+ months, not counting those still enrolled.</span></p>
+            <p class="impact-note">${pair(c, "impactNote")}</p>
           </div>
         </div>
 
         <div class="give" id="give">
-          <h2 class="caps">Give before December 31</h2>
-          <p class="give-intro">Help make room for the next "Welcome home." First gift or fiftieth, you are welcome here.</p>
+          <h2 class="caps">${esc(c.giveTitle)}</h2>
+          <p class="give-intro">${rich(c.giveIntro)}</p>
           <ul class="checks">
-            <li>${CHECK}Give once or every month</li>
-            <li>${CHECK}Secure giving through Bloomerang</li>
-            <li>${CHECK}Every gift helps someone rebuild</li>
+            <li>${CHECK}${esc(c.giveCheck1)}</li>
+            <li>${CHECK}${esc(c.giveCheck2)}</li>
+            <li>${CHECK}${esc(c.giveCheck3)}</li>
           </ul>
-          <a class="btn" data-give data-give-source="christmas-hero" target="_blank" rel="noopener noreferrer">Give Help</a>
-          <p class="give-note">Opens our secure giving page in a new tab.</p>
+          <a class="btn" data-give data-give-source="christmas-hero" target="_blank" rel="noopener noreferrer">${esc(c.giveButton)}</a>
+          <p class="give-note">${esc(c.giveNote)}</p>
         </div>
       </div>
     </section>
 
     <section class="story wrap">
       <div class="story-head">
-        <p class="eyebrow">What your gift makes possible</p>
-        <h2 class="caps">A baby. A backpack. A new beginning.</h2>
+        <p class="eyebrow">${esc(c.storyEyebrow)}</p>
+        <h2 class="caps">${esc(c.storyTitle)}</h2>
       </div>
       <div class="story-grid">
-        <img class="polaroid" alt="Jewel smiling and holding her baby daughter outside on a sunny day" loading="lazy" decoding="async">
+        <img class="polaroid" alt="${esc(c.storyImageAlt)}" loading="lazy" decoding="async">
         <div class="people">
           <div>
-            <h3 class="script">Jewel</h3>
-            <p><span class="lg">Jewel lost her job, then her apartment. She came to us with her baby and a backpack. Through Bible study, parenting classes and a steady job, she rebuilt. Eight months later, she and her daughter moved into a home of their own.</span><span class="sm">Jewel came with her baby and a backpack. Eight months later, they moved into a home of their own.</span></p>
+            <h3 class="script">${esc(c.person1Name)}</h3>
+            <p>${pair(c, "person1Story")}</p>
           </div>
           <div>
-            <h3 class="script">Pedro</h3>
-            <p><span class="lg">Addiction cost Pedro his job and his home. He got clean and found structure and people to walk with him here. Today he has graduated, works steadily, bought a car and has a place of his own.</span><span class="sm">Pedro rebuilt after addiction cost him everything. Today he works, drives his own car and has a place of his own.</span></p>
-            <div class="quote">${ICONS.quote}<p><span class="lg">They gave me a chance.</span><span class="sm">"They gave me a chance."</span></p></div>
+            <h3 class="script">${esc(c.person2Name)}</h3>
+            <p>${pair(c, "person2Story")}</p>
+            <div class="quote">${ICONS.quote}<p><span class="lg">${esc(c.person2Quote)}</span><span class="sm">"${esc(c.person2Quote)}"</span></p></div>
           </div>
         </div>
       </div>
@@ -396,57 +519,66 @@
     <section class="calling wrap">
       <div class="calling-card">
         <div>
-          <p class="eyebrow">Same calling, new name</p>
-          <p>House of Refuge Sunnyslope is now Phoenix 6:10, with the same mission: <strong>Love, House, and Equip people experiencing homelessness.</strong> Every journey begins with: <strong>“Welcome home.”</strong> Through shelter, case management, life skills, and biblical teaching, we build hope.</p>
+          <p class="eyebrow">${esc(c.callingEyebrow)}</p>
+          <p>${rich(c.callingText)}</p>
         </div>
         <div class="pills">
-          <div>Safe housing</div>
-          <div>Case management</div>
-          <div>Life skills</div>
-          <div>Biblical teaching</div>
+          <div>${esc(c.callingPill1)}</div>
+          <div>${esc(c.callingPill2)}</div>
+          <div>${esc(c.callingPill3)}</div>
+          <div>${esc(c.callingPill4)}</div>
         </div>
       </div>
     </section>
 
     <section class="ways wrap">
-      <p class="eyebrow">More ways to give</p>
+      <p class="eyebrow">${esc(c.waysTitle)}</p>
       <div class="cards">
-        <div class="card">${ICONS.calendar}<h3 class="script">Give monthly</h3><p>Steady support residents can count on all year.</p><a href="#give" data-to-give>Choose Monthly above</a></div>
-        <div class="card">${ICONS.tax}<h3 class="script">AZ Tax Credit</h3><p>Your gift may lower your Arizona state taxes dollar for dollar.</p><a href="${TAX_URL}" target="_top">Learn more</a></div>
-        <div class="card">${ICONS.mail}<h3 class="script">Mail a check</h3><p>${ADDRESS}</p></div>
-        <div class="card">${ICONS.gift}<h3 class="script">Give essentials</h3><p>Drop off everyday items Monday to Friday, 9am to 1pm.</p><a href="${NEEDS_URL}" target="_top">See current needs</a></div>
+        <div class="card">${ICONS.calendar}<h3 class="script">${esc(c.monthlyTitle)}</h3><p>${rich(c.monthlyText)}</p><a href="#give" data-to-give>${esc(c.monthlyLink)}</a></div>
+        <div class="card">${ICONS.tax}<h3 class="script">${esc(c.taxTitle)}</h3><p>${rich(c.taxText)}</p><a href="${TAX_URL}" target="_top">${esc(c.taxLink)}</a></div>
+        <div class="card">${ICONS.mail}<h3 class="script">${esc(c.mailTitle)}</h3><p>${rich(c.mailAddress)}</p></div>
+        <div class="card">${ICONS.gift}<h3 class="script">${esc(c.essentialsTitle)}</h3><p>${rich(c.essentialsText)}</p><a href="${NEEDS_URL}" target="_top">${esc(c.essentialsLink)}</a></div>
       </div>
       <div class="rows">
-        <h2 class="caps">More ways to give</h2>
+        <h2 class="caps">${esc(c.waysTitle)}</h2>
         <ul>
-          <li><a href="${TAX_URL}" target="_top">AZ Tax Credit</a></li>
-          <li><details><summary>Mail a check</summary><p>${ADDRESS}</p></details></li>
-          <li><a href="${NEEDS_URL}" target="_top">Give essentials</a></li>
+          <li><a href="${TAX_URL}" target="_top">${esc(c.taxTitle)}</a></li>
+          <li><details><summary>${esc(c.mailTitle)}</summary><p>${rich(c.mailAddress)}</p></details></li>
+          <li><a href="${NEEDS_URL}" target="_top">${esc(c.essentialsTitle)}</a></li>
         </ul>
       </div>
     </section>
 
     <section class="faq wrap">
-      <p class="eyebrow">Questions</p>
-      <details><summary>Where does my gift go?</summary><p>Your donations support the overall operations of the ministry or you can designate to a specific campaign.</p></details>
-      <details><summary>Can I give to a specific resident?</summary><p>No, but you can give to our resident needs fund, which covers things like medical and dental care, career prep and car repair.</p></details>
-      <details><summary>Do you accept in-kind donations?</summary><p>Yes, Monday through Friday, 9am to 1pm. See <a href="${NEEDS_URL}" target="_top">our current needs</a> for the items we're looking for.</p></details>
+      <p class="eyebrow">${esc(c.faqTitle)}</p>
+      ${c.faq.map((f) => `<details><summary>${esc(f.question.trim())}</summary><p>${rich(f.answer.trim())}</p></details>`).join("\n      ")}
     </section>
 
     <section class="closing">
-      <p class="script">Welcome home.</p>
-      <h2 class="caps lg">Please give before December 31 and help make the next "Welcome home" possible.</h2>
-      <h2 class="sm">Help make the next one possible.</h2>
-      <a class="btn" href="#give" data-to-give data-give-source="christmas-cta">Give Help</a>
-      <p class="tagline">A PLACE TO REBUILD, RESTORE, AND RISE</p>
+      <p class="script">${esc(c.closingScript)}</p>
+      <h2 class="caps lg">${rich(c.closingTitle)}</h2>
+      <h2 class="sm">${rich(c.closingTitleMobile || c.closingTitle)}</h2>
+      <a class="btn" href="#give" data-to-give data-give-source="christmas-cta">${esc(c.closingButton)}</a>
+      <p class="tagline">${esc(c.closingTagline)}</p>
     </section>
     </main>
-    ${FOOTER}
+    <footer class="site-foot">${esc(c.footerText)}</footer>
   `;
+
+  // The "content" attribute as an object, or null when it's missing or not valid JSON.
+  const parse = (json) => {
+    if (!json) return null;
+    try {
+      const v = JSON.parse(json);
+      return v && typeof v === "object" && !Array.isArray(v) ? v : null;
+    } catch {
+      return null;
+    }
+  };
 
   class PhxChristmas extends HTMLElement {
     static get observedAttributes() {
-      return ["href", "hero-image", "story-image"];
+      return ["href", "hero-image", "story-image", "content"];
     }
 
     connectedCallback() {
@@ -457,9 +589,52 @@
       }
       ensureFonts();
       const root = this.attachShadow({ mode: "open" });
-      root.innerHTML = `<style>${CSS}</style>${HTML}`;
+      root.innerHTML = `<style>${CSS}</style><div class="page"></div>`;
+      // Arriving with #give in the address (e.g. the site-wide "Give Help" button
+      // linking to this page's #give) or changing to it later: scroll to the card.
+      // On arrival, wait for the fonts so the layout has settled first.
+      this.onHash = () => location.hash === "#give" && this.goToGive(true);
+      addEventListener("hashchange", this.onHash);
+      this.build();
+      if (location.hash === "#give") {
+        const settle = Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]);
+        settle.then(() => requestAnimationFrame(() => this.goToGive(false)));
+      }
+    }
+
+    disconnectedCallback() {
+      // Wix navigates between pages without reloading: drop the page-level listeners.
+      removeEventListener("hashchange", this.onHash);
+    }
+
+    // The copy: the "content" attribute once Velo has set it (remembered for the
+    // next visit), else what this visitor saw last time, else the defaults.
+    content() {
+      const json = this.getAttribute("content");
+      const attr = parse(json);
+      if (attr) {
+        try {
+          localStorage.setItem(CACHE_KEY, json);
+        } catch {}
+        return attr;
+      }
+      try {
+        return parse(localStorage.getItem(CACHE_KEY));
+      } catch {
+        return null;
+      }
+    }
+
+    // (Re)draw the page from the copy, then wire up its links. Skipped when the copy hasn't changed.
+    build() {
+      const c = resolve(this.content());
+      const key = JSON.stringify(c);
+      if (key === this.built) return;
+      this.built = key;
+      const page = this.shadowRoot.querySelector(".page");
+      page.innerHTML = html(c);
       // "#give" links can't reach into a shadow root by themselves.
-      root.querySelectorAll("[data-to-give]").forEach((a) =>
+      page.querySelectorAll("[data-to-give]").forEach((a) =>
         a.addEventListener("click", (e) => {
           e.preventDefault();
           this.goToGive(true);
@@ -467,26 +642,12 @@
       );
       // "Give Help" clicks (give card and closing CTA) are announced as
       // "phx-give-click" for Velo to report to analytics. The link still opens as usual.
-      root.querySelectorAll("[data-give-source]").forEach((a) =>
+      page.querySelectorAll("[data-give-source]").forEach((a) =>
         a.addEventListener("click", () =>
           this.dispatchEvent(new CustomEvent("phx-give-click", { detail: { source: a.dataset.giveSource, href: a.href } })),
         ),
       );
-      // Arriving with #give in the address (e.g. the site-wide "Give Help" button
-      // linking to this page's #give) or changing to it later: scroll to the card.
-      // On arrival, wait for the fonts so the layout has settled first.
-      this.onHash = () => location.hash === "#give" && this.goToGive(true);
-      addEventListener("hashchange", this.onHash);
-      if (location.hash === "#give") {
-        const settle = Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]);
-        settle.then(() => requestAnimationFrame(() => this.goToGive(false)));
-      }
       this.render();
-    }
-
-    disconnectedCallback() {
-      // Wix navigates between pages without reloading: drop the page-level listeners.
-      removeEventListener("hashchange", this.onHash);
     }
 
     // Scroll to the give card. Focus its button too when a visitor clicked a link,
@@ -503,10 +664,13 @@
       if (fromClick) setTimeout(() => card.querySelector("[data-give]").focus({ preventScroll: true }), smooth ? 600 : 0);
     }
 
-    attributeChangedCallback() {
-      if (this.shadowRoot) this.render();
+    attributeChangedCallback(name) {
+      if (!this.shadowRoot) return;
+      if (name === "content") this.build();
+      else this.render();
     }
 
+    // The give link and the two photos, which come from their own attributes.
     render() {
       const root = this.shadowRoot;
       root.querySelector("[data-give]").href = this.getAttribute("href") || DEFAULT_HREF;
