@@ -10,6 +10,18 @@ Wix Studio custom elements for phoenix610.org (Phoenix 6:10), all served from th
 
 Each Studio element pins its own tag, so releasing a new tag for one file never changes the others on the live site until that element's URL is updated.
 
+## Release checklist (Wix Studio)
+
+Code in `wix/` is pasted into Studio by hand; the elements load from jsDelivr. For a release:
+
+1. **Tag** the commit (e.g. `v1.1.0`) and push the tag. In each element's settings, change `@<old tag>` in the Server URL to the new tag.
+2. **Packages & public file** (once): Code > Packages & Apps > install `@wix/site`; Code > Public > add `give-tracking.js` with the contents of `wix/public/give-tracking.js`. Every page code below imports it, so without it that code doesn't run at all.
+3. **Global code:** masterPage.js = `wix/masterPage.js` (header).
+4. **Christmas Give page code** = `wix/christmas.page.js` (CMS copy, donate link, tracking). Replace what's there.
+5. **Home, Our Story, Volunteer page code** = `wix/donate-tab.page.js` (Donate tab link/text, tracking). Replace the old Donate-tab code.
+6. In each page code, set the element ID (`#customElement1` by default) to the element's ID on that page.
+7. **Check in Preview, then publish:** change a field in the Christmas Page CMS item (e.g. Stat 1 number) and see it on the page, then clear it and see the built-in text come back; change `donateLabel` in Site Settings and see the Donate tab's text change. In the console, `document.querySelector("phx-christmas").getAttribute("content")` shows the CMS copy the page received.
+
 ## phx-donate
 
 `<phx-donate>`: the floating orange "Donate" tab for phoenix610.org (House Of Refuge, Wix Studio). It links to the Bloomerang hosted donation form.
@@ -25,7 +37,7 @@ Where the element sits on the page and how big its box is don't matter: the tab 
 
 Pin a tag (for example `v1.0.0`) so a change only goes live when the URL in Studio is updated.
 
-Give the Donate tab element on **Home** and on **Our Story** the ID `phxDonate` in Studio. `wix/masterPage.js` then sets its link and text from the CMS (`SiteSettings.donateUrl`, `donateLabel` "Donate Button Text"; empty = the defaults) and reports its clicks. Pages without the tab, or without the header, are skipped; nothing throws.
+The tab is on **Home**, **Our Story** and **Volunteer**. On each of those pages, the page code is `wix/donate-tab.page.js` (replace the Donate-tab code that's there; change `#customElement1` if the element has another ID). It sets the tab's link and text from the CMS (`SiteSettings.donateUrl`, `donateLabel` "Donate Button Text"; empty = the defaults) and reports its clicks. It is page code, not global code, because the tab is a page element, not a header or footer one.
 
 ## Behaviour
 
@@ -51,7 +63,7 @@ The site-wide header: the blue "Same mission. New name." strip from the design (
 - **Server URL:** `https://cdn.jsdelivr.net/gh/joco-tandem/joco-tandem-phoenix-donate@<tag>/phx-header.js`, **Tag name:** `phx-header`
 - In Studio, empty the site header (hide its old contents first, delete them once the new one is checked) and put the element inside it, stretched to the full width. Give it the ID `phxHeader`. Heights: desktop 134px, tablet 118px, mobile 100px (the strip is 38/38/40px of that). Dropdowns and the phone menu open below it, over the page.
 - The strip replaces the site's green "new name" banner section: hide that banner site-wide, or add the attribute `no-announcement` to drop the strip (heights then 96/80/60px).
-- **Merge** `wix/masterPage.js` into the site's existing global page code (masterPage.js): the live site already has Donate-tab code that reads `donateLabel`/`donateUrl`, so check what's there with Joco first. Also add `wix/public/give-tracking.js` as the public file `public/give-tracking.js`. One CMS query sets the header's attributes and the Donate tab's link.
+- Global code: `wix/masterPage.js` as the site's masterPage.js (Code > Page Code > Global). It only feeds the header; the Donate tab has its own page code (see phx-donate). It needs `public/give-tracking.js` (see Shared).
 - **CMS control** (Site Settings collection, its one item):
   - `christmasHeader` (Christmas header on): on = red candy-cane "Give Help" with tree, star and pulse, linking to the Christmas page's give card (`#give`); off = plain navy "Give Help" to `/give`.
   - `christmasPageUrl` (Christmas page URL): the Christmas page. Christmas mode needs it.
@@ -81,7 +93,7 @@ The "Christmas Donation Take Over" page, built from the Claude design artifact "
 ## Shared
 
 - Brand fonts (Fjalla One, Primed, Inclusive Sans) load from the site's own Wix uploads as `PHX …` families; colours are the brand palette (`#8FBFE0`, `#09509A`, `#4D4D4D`, `#E58F65`, `#F9F9F9`, `#CAE789`).
-- **One donate link for the site:** the CMS field `donateUrl` (Site Settings) drives every Give button that goes to the donation form: the Donate tab (via `masterPage.js`) and the Christmas page's give card (via `christmas.page.js`). It can carry UTM parameters, e.g. `…&WidgetId=4547584&utm_source=website&utm_campaign=christmas2026`. Empty, or if the CMS can't be read, each button keeps its built-in default: the Bloomerang hosted form (WidgetId 4547584), the same link the live /give page uses.
+- **One donate link for the site:** the CMS field `donateUrl` (Site Settings) drives every Give button that goes to the donation form: the Donate tab (via `donate-tab.page.js`) and the Christmas page's give card (via `christmas.page.js`). It can carry UTM parameters, e.g. `…&WidgetId=4547584&utm_source=website&utm_campaign=christmas2026`. Empty, or if the CMS can't be read, each button keeps its built-in default: the Bloomerang hosted form (WidgetId 4547584), the same link the live /give page uses.
 - **Click tracking:** each element fires a `phx-give-click` event on itself when a give button is clicked, with `detail: { source, href }`. The click still opens the link as before. Sources:
 
   | `source` | Button | `href` |
