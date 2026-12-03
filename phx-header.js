@@ -20,6 +20,9 @@
 //   spa              set by Velo once it handles the "phx-navigate" event: links
 //                    to the site's own pages then open without a full page reload
 //
+// Events: "phx-navigate" (see spa) and "phx-give-click" when "Give Help" is
+// clicked, detail { source: "header", href, mode }. The link still opens as usual.
+//
 // Element heights for Studio: desktop 134px, tablet (768-1199px) 118px, mobile 100px
 // (strip 38/38/40 + header 96/80/60); without the strip, the header heights alone.
 // Dropdowns and the phone menu open below the header, over the page.
@@ -431,6 +434,9 @@
     // a full reload, like Wix's own menu.
     onLinkClick(e) {
       const a = e.composedPath().find((n) => n instanceof HTMLAnchorElement);
+      // "Give Help" clicks are announced as "phx-give-click" for Velo to report to analytics.
+      if (a && a.classList.contains("give"))
+        this.dispatchEvent(new CustomEvent("phx-give-click", { detail: { source: "header", href: a.href, mode: this.dataset.mode } }));
       if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       if (a.target === "_blank" || !/^(https?|file):/.test(a.href) || !sameSite(a.href)) return;
       this.closeMenus();

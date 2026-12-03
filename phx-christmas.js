@@ -18,6 +18,11 @@
 //   href          donation URL for the give button (defaults to Bloomerang)
 //   hero-image    hero background photo URL (Wix Media)
 //   story-image   Jewel's photo URL (Wix Media)
+//
+// Events: "phx-give-click" when a "Give Help" is clicked, detail { source, href }:
+// "christmas-hero" for the give card's button (href = donation URL),
+// "christmas-cta" for the closing button (href = this page's #give). The click
+// still does what it did before.
 (() => {
   const TAG = "phx-christmas";
   if (customElements.get(TAG)) return;
@@ -361,7 +366,7 @@
             <li>${CHECK}Secure giving through Bloomerang</li>
             <li>${CHECK}Every gift helps someone rebuild</li>
           </ul>
-          <a class="btn" data-give target="_blank" rel="noopener noreferrer">Give Help</a>
+          <a class="btn" data-give data-give-source="christmas-hero" target="_blank" rel="noopener noreferrer">Give Help</a>
           <p class="give-note">Opens our secure giving page in a new tab.</p>
         </div>
       </div>
@@ -432,7 +437,7 @@
       <p class="script">Welcome home.</p>
       <h2 class="caps lg">Please give before December 31 and help make the next "Welcome home" possible.</h2>
       <h2 class="sm">Help make the next one possible.</h2>
-      <a class="btn" href="#give" data-to-give>Give Help</a>
+      <a class="btn" href="#give" data-to-give data-give-source="christmas-cta">Give Help</a>
       <p class="tagline">A PLACE TO REBUILD, RESTORE, AND RISE</p>
     </section>
     </main>
@@ -459,6 +464,13 @@
           e.preventDefault();
           this.goToGive(true);
         }),
+      );
+      // "Give Help" clicks (give card and closing CTA) are announced as
+      // "phx-give-click" for Velo to report to analytics. The link still opens as usual.
+      root.querySelectorAll("[data-give-source]").forEach((a) =>
+        a.addEventListener("click", () =>
+          this.dispatchEvent(new CustomEvent("phx-give-click", { detail: { source: a.dataset.giveSource, href: a.href } })),
+        ),
       );
       // Arriving with #give in the address (e.g. the site-wide "Give Help" button
       // linking to this page's #give) or changing to it later: scroll to the card.
