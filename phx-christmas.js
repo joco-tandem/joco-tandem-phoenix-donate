@@ -72,7 +72,8 @@
       --paper: #f9f9f9;
       --lime: #cae789;
       --line: #e3e3e3;
-      --display: "PHX Fjalla One", "Fjalla One", Impact, sans-serif;
+      /* Not "--display": Wix registers @property --display { inherits: false } on every page. */
+      --phx-display: "PHX Fjalla One", "Fjalla One", Impact, sans-serif;
       --script: "PHX Primed", "Kaushan Script", cursive;
       --sans: "PHX Inclusive Sans", "Inclusive Sans", system-ui, sans-serif;
 
@@ -116,7 +117,7 @@
     }
     .copy { flex: 999 1 560px; min-width: 0; }
     .hero .eyebrow { color: #fff; }
-    h1 { margin-top: 8px; font-family: var(--display); font-size: 72px; line-height: 1; }
+    h1 { margin-top: 8px; font-family: var(--phx-display); font-size: 72px; line-height: 1; }
     h1 .script { font-size: 78px; color: var(--orange); }
     figure { margin-top: 22px; max-width: 620px; }
     blockquote { font-family: var(--script); font-size: 25px; letter-spacing: 1px; line-height: 1.45; color: var(--lime); }
@@ -130,11 +131,11 @@
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px;
       padding: 12px 24px; background: var(--blue); color: #fff;
     }
-    .impact-title { font-family: var(--display); font-size: 22px; letter-spacing: 2px; }
+    .impact-title { font-family: var(--phx-display); font-size: 22px; letter-spacing: 2px; }
     .impact-date { font-size: 13px; letter-spacing: 1px; text-transform: uppercase; }
     .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; padding: 18px 24px 8px; text-align: center; }
     .stats svg { margin: 0 auto; height: 26px; width: auto; }
-    .num { font-family: var(--display); font-size: 40px; line-height: 1.1; color: var(--orange); }
+    .num { font-family: var(--phx-display); font-size: 40px; line-height: 1.1; color: var(--orange); }
     .stat-label { font-size: 14px; line-height: 1.35; }
     .impact-note { padding: 4px 24px 16px; font-size: 12px; color: var(--muted); text-align: center; }
 
@@ -168,7 +169,7 @@
     .people h3 { font-size: 32px; color: var(--ink); }
     .people p { margin-top: 8px; line-height: 1.6; }
     .quote { display: flex; gap: 8px; align-items: flex-start; margin-top: 14px; }
-    .quote p { margin: 0; font-family: var(--display); font-size: 22px; line-height: 1.3; text-wrap: balance; }
+    .quote p { margin: 0; font-family: var(--phx-display); font-size: 22px; line-height: 1.3; text-wrap: balance; }
 
     /* 04 Same calling */
     .calling { padding-top: 48px; padding-bottom: 48px; }
@@ -292,7 +293,7 @@
 
       .closing { margin-top: 28px; padding: 30px 20px; }
       .closing .script { font-size: 30px; letter-spacing: 0; color: var(--orange); }
-      .closing h2.sm { display: block; margin-top: 8px; font-family: var(--display); font-size: 22px; text-transform: none; letter-spacing: 0; }
+      .closing h2.sm { display: block; margin-top: 8px; font-family: var(--phx-display); font-size: 22px; text-transform: none; letter-spacing: 0; }
       .closing .btn { margin-top: 16px; padding: 12px 30px; }
       .tagline { display: none; }
     }
