@@ -25,6 +25,8 @@ Where the element sits on the page and how big its box is don't matter: the tab 
 
 Pin a tag (for example `v1.0.0`) so a change only goes live when the URL in Studio is updated.
 
+Give the element the ID `phxDonate` in Studio. `wix/masterPage.js` then sets its link from the CMS (`SiteSettings.donateUrl`) and reports its clicks; pages without the tab are skipped.
+
 ## Behaviour
 
 - Hidden while the hero (the first section that belongs to the page, skipping the shared green banner) is on screen; slides in from the right once the hero has scrolled above it, so it never covers the hero image.
@@ -40,7 +42,7 @@ Pin a tag (for example `v1.0.0`) so a change only goes live when the URL in Stud
 | `label` | `Donate` |
 | `after` | the first page section outside the header that isn't a site-wide shared section (Wix id without `_r_`); any CSS selector to wait for a different section |
 
-To change the donation link for every page, change `DEFAULT_HREF` in `phx-donate.js` and release a new tag.
+The donation link for every page comes from the CMS (`donateUrl`, see **Shared**). `DEFAULT_HREF` in `phx-donate.js` is only the fallback when that field is empty or the CMS can't be read.
 
 ## phx-header
 
@@ -49,7 +51,7 @@ The site-wide header: the blue "Same mission. New name." strip from the design (
 - **Server URL:** `https://cdn.jsdelivr.net/gh/joco-tandem/joco-tandem-phoenix-donate@<tag>/phx-header.js`, **Tag name:** `phx-header`
 - In Studio, empty the site header (hide its old contents first, delete them once the new one is checked) and put the element inside it, stretched to the full width. Give it the ID `phxHeader`. Heights: desktop 134px, tablet 118px, mobile 100px (the strip is 38/38/40px of that). Dropdowns and the phone menu open below it, over the page.
 - The strip replaces the site's green "new name" banner section: hide that banner site-wide, or add the attribute `no-announcement` to drop the strip (heights then 96/80/60px).
-- Add `wix/masterPage.js` as the site's global page code (masterPage.js). It reads the CMS and sets the element's attributes.
+- Add `wix/masterPage.js` as the site's global page code (masterPage.js), and `wix/public/give-tracking.js` as the public file `public/give-tracking.js`. One CMS query sets the header's attributes and the Donate tab's link.
 - **CMS control** (Site Settings collection, its one item):
   - `christmasHeader` (Christmas header on): on = red candy-cane "Give Help" with tree, star and pulse, linking to the Christmas page's give card (`#give`); off = plain navy "Give Help" to `/give`.
   - `christmasPageUrl` (Christmas page URL): the Christmas page. Christmas mode needs it.
@@ -67,13 +69,24 @@ The "Christmas Donation Take Over" page, built from the Claude design artifact "
 - In Studio, put it in a full-width section on the page with height fitting its content. Delete the page's other sections.
 - Sections: hero (Welcome Home, impact stats, give card `#give`), story (Jewel, Pedro), same calling, more ways to give, questions, closing CTA. "#give" links, and arriving at the page with `#give` (what the Christmas "Give Help" in the header does), scroll to the give card, below the site header if Wix keeps it pinned.
 - Mobile (767px and under) follows the mobile board: shorter copy (`.sm` spans next to the `.lg` ones), stats as a 2x2 grid, give card under the hero, "More ways" as rows, and no "Same calling" or questions.
+- Page code: `wix/christmas.page.js` (change `#customElement1` to the element's ID).
 - Attributes: `href` (the Give Help button; `wix/christmas.page.js` sets it from `SiteSettings.donateUrl`), `hero-image`, `story-image` (photo URLs; the defaults, `DEFAULT_HERO_IMAGE` / `DEFAULT_STORY_IMAGE`, are the two photos in the site's Wix Media). The source files are in `img/`; the hero's blur is baked into the file.
 - Versions up to `b6f329f` drew their own header (and need the Wix header hidden); later ones rely on `phx-header`.
 
 ## Shared
 
 - Brand fonts (Fjalla One, Primed, Inclusive Sans) load from the site's own Wix uploads as `PHX …` families; colours are the brand palette (`#8FBFE0`, `#09509A`, `#4D4D4D`, `#E58F65`, `#F9F9F9`, `#CAE789`).
-- Every Give button defaults to the Bloomerang hosted form (WidgetId 4547584), the same link the live /give page uses.
+- **One donate link for the site:** the CMS field `donateUrl` (Site Settings) drives every Give button that goes to the donation form: the Donate tab (via `masterPage.js`) and the Christmas page's give card (via `christmas.page.js`). It can carry UTM parameters, e.g. `…&WidgetId=4547584&utm_source=website&utm_campaign=christmas2026`. Empty, or if the CMS can't be read, each button keeps its built-in default: the Bloomerang hosted form (WidgetId 4547584), the same link the live /give page uses.
+- **Click tracking:** each element fires a `phx-give-click` event on itself when a give button is clicked, with `detail: { source, href }`. The click still opens the link as before. Sources:
+
+  | `source` | Button | `href` |
+  |---|---|---|
+  | `header` | header "Give Help" (detail also has `mode`: `christmas` or `standard`) | its link |
+  | `donate-tab` | floating Donate tab | donation link |
+  | `christmas-hero` | Christmas page give card "Give Help" | donation link |
+  | `christmas-cta` | Christmas page closing "Give Help" (scrolls to the card) | `…#give` |
+
+  The Velo code listens with `$w("#id").on("phx-give-click", …)` and calls `trackGiveClick` in `wix/public/give-tracking.js`, which sends `analytics.trackEvent("CustomEvent", { eventCategory: "Donate", eventAction: "Give Help click", eventLabel: source, source, href })` from `@wix/site` to the tools connected under Marketing Integrations (Google Analytics, Google Tag Manager, Facebook Pixel). It needs the `@wix/site` package installed in Studio (Code > Packages & Apps), only reports on the published site (not in Preview), and never blocks the click. No tracking script or ID is in the elements.
 
 ## Develop
 
