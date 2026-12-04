@@ -229,8 +229,8 @@
   const EMAIL = "info@refugesunnyslope.com";
   const PHONE = "(602) 678-0223";
   const SUBSCRIBE_URL = "http://eepurl.com/dhe9CX";
-  const INSTAGRAM_URL = "https://www.instagram.com/refugesunnyslope/";
-  const FACEBOOK_URL = "https://www.facebook.com/House.of.Refuge.Sunnyslope";
+  const INSTAGRAM_URL = "https://www.instagram.com/phx610/";
+  const FACEBOOK_URL = "https://www.facebook.com/PHX610";
   const MENU = [
     { label: "Home", url: "/" },
     {
