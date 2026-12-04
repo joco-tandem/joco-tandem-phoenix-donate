@@ -75,7 +75,7 @@ The site-wide header: the blue "Same mission. New name." strip from the design (
 
 ## phx-christmas
 
-The "Christmas Donation Take Over" page, built from the Claude design artifact "Phoenix 6:10 Christmas Give Page Wireframe" (version `1796241727-b80b`, the default "Button" give option). The element is the whole page below the site header, rendered in place like `dt-expert-talks`: the page sections and the "Formerly House of Refuge Sunnyslope" footer strip. The header is the site-wide `phx-header`. **Hide the Wix site footer on this page in Studio** (keep the site header).
+The "Christmas Donation Take Over" page, built from the Claude design artifact "Phoenix 6:10 Christmas Give Page Wireframe" (version `1796241727-b80b`, the default "Button" give option). The element is the whole page below the site header, rendered in place like `dt-expert-talks`: the page sections and the "Formerly House of Refuge Sunnyslope" footer strip. The header is the site-wide `phx-header`. **Keep the Wix site header and footer on this page**: the footer shows below the strip (Christine's call, 2026-12-04).
 
 - **Server URL:** `https://cdn.jsdelivr.net/gh/joco-tandem/joco-tandem-phoenix-donate@<tag>/phx-christmas.js`, **Tag name:** `phx-christmas`
 - In Studio, put it in a full-width section on the page with height fitting its content. Delete the page's other sections.
