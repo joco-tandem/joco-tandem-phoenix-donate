@@ -147,6 +147,15 @@
     /* One line: needs ~367px at 26px, hence the 420px card. */
     .give h2 { font-size: 26px; margin-bottom: 4px; white-space: nowrap; }
     .give-intro { margin-bottom: 16px; font-size: 14px; line-height: 1.5; }
+    /* Year End Goal meter (only when "Raised so far" is filled in, see goalOf) */
+    .goal { margin: 0 0 18px; padding: 16px 18px; background: var(--paper); border-radius: 14px; }
+    .goal-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .goal-label { font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--navy); }
+    .goal-pct { font-family: var(--phx-display); font-size: 20px; letter-spacing: 1px; color: var(--navy); }
+    .goal-bar { height: 14px; margin: 10px 0; border-radius: 999px; background: var(--line); overflow: hidden; }
+    .goal-fill { height: 100%; border-radius: 999px; background: var(--orange); }
+    .goal-sum { font-size: 14px; }
+    .goal-sum strong { margin-right: 4px; font-family: var(--phx-display); font-weight: 400; font-size: 24px; letter-spacing: 1px; color: var(--navy); }
     .checks { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; font-size: 14px; }
     .checks li { display: flex; gap: 10px; align-items: center; }
     .give .btn { display: flex; width: 100%; margin-top: 18px; padding: 16px; font-size: 20px; }
@@ -261,6 +270,13 @@
       /* Scales down below ~375px so it stays on one line (about 14.3px of width per px of type). */
       .give h2 { font-size: min(21px, calc(6.9vw - 4.5px)); }
       .give-intro, .checks { font-size: 13px; }
+      .give-intro, .goal { margin-bottom: 14px; }
+      .goal { padding: 14px; border-radius: 12px; }
+      .goal-label { font-size: 12px; }
+      .goal-pct { font-size: 18px; }
+      .goal-bar { height: 12px; margin: 8px 0; }
+      .goal-sum { font-size: 13px; }
+      .goal-sum strong { font-size: 21px; }
 
       .wrap { padding-inline: 20px; }
       .story { padding-top: 32px; padding-bottom: 0; }
@@ -355,6 +371,7 @@
 
     giveTitle: "Give before December 31",
     giveIntro: 'Help make room for the next "Welcome home." First gift or fiftieth, you are welcome here.',
+    goalLabel: "Year End Goal",
     giveCheck1: "Give once or every month",
     giveCheck2: "Secure giving through Bloomerang",
     giveCheck3: "Every gift helps someone rebuild",
@@ -439,8 +456,40 @@
     const ok = (f) => f && typeof f.question === "string" && f.question.trim() && typeof f.answer === "string" && f.answer.trim();
     const faq = raw && Array.isArray(raw.faq) ? raw.faq.filter(ok) : [];
     c.faq = faq.length ? faq : DEFAULT_FAQ;
+    c.goal = goalOf(raw);
     return c;
   }
+
+  // The Year End Goal meter from the CMS numbers "goalRaised" (Raised so far) and
+  // "goalAmount" (Goal amount, $175,000 when empty), or null to leave it out:
+  // it stays hidden until someone fills in "Raised so far".
+  const GOAL_AMOUNT = 175000;
+  const num = (v) => {
+    const n = typeof v === "number" ? v : typeof v === "string" && v.trim() ? Number(v.replace(/[$,\s]/g, "")) : NaN;
+    return Number.isFinite(n) && n >= 0 ? n : null;
+  };
+  function goalOf(raw) {
+    const raised = num(raw && raw.goalRaised);
+    const amount = num(raw && raw.goalAmount) || GOAL_AMOUNT;
+    if (raised === null) return null;
+    const share = (raised / amount) * 100;
+    // Rounded down, so it only says 100% once the goal is really met.
+    return { raised, amount, pct: Math.floor(share), width: Math.min(100, share) };
+  }
+  // Whole dollars, rounded down so the meter never shows more than was raised.
+  const money = (n) => "$" + Math.floor(n).toLocaleString("en-US");
+
+  const goalMeter = (c) => {
+    const g = c.goal;
+    if (!g) return "";
+    const text = `${money(g.raised)} raised of ${money(g.amount)}`;
+    return /* html */ `
+          <div class="goal">
+            <div class="goal-head"><span class="goal-label">${esc(c.goalLabel)}</span><span class="goal-pct">${g.pct}%</span></div>
+            <div class="goal-bar" role="progressbar" aria-label="${esc(c.goalLabel)}" aria-valuemin="0" aria-valuemax="${g.amount}" aria-valuenow="${Math.min(g.raised, g.amount)}" aria-valuetext="${esc(text)}"><div class="goal-fill" style="width: ${g.width.toFixed(2)}%"></div></div>
+            <p class="goal-sum"><strong>${money(g.raised)}</strong> raised of ${money(g.amount)}</p>
+          </div>`;
+  };
 
   // Desktop and mobile copy side by side (.lg / .sm); once when they're the same.
   const pair = (c, key, fmt = rich) => {
@@ -484,7 +533,7 @@
 
         <div class="give" id="give">
           <h2 class="caps">${esc(c.giveTitle)}</h2>
-          <p class="give-intro">${rich(c.giveIntro)}</p>
+          <p class="give-intro">${rich(c.giveIntro)}</p>${goalMeter(c)}
           <ul class="checks">
             <li>${CHECK}${esc(c.giveCheck1)}</li>
             <li>${CHECK}${esc(c.giveCheck2)}</li>

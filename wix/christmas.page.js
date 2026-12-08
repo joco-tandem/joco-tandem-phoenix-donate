@@ -59,10 +59,12 @@ $w.onReady(async () => {
   }
 
   if (page || (faq && faq.length)) {
-    // Only the text fields; the element ignores anything it doesn't know.
+    // Only the text and number fields (numbers: the Year End Goal's goalAmount and
+    // goalRaised); the element ignores anything it doesn't know.
     const content = {};
     for (const [key, value] of Object.entries(page || {})) {
-      if (typeof value === "string" && !key.startsWith("_") && !key.endsWith("Image")) content[key] = value;
+      const usable = typeof value === "string" || (typeof value === "number" && Number.isFinite(value));
+      if (usable && !key.startsWith("_") && !key.endsWith("Image")) content[key] = value;
     }
     content.faq = (faq || []).map((f) => ({ question: f.question || "", answer: f.answer || "" }));
     el.setAttribute("content", JSON.stringify(content));
